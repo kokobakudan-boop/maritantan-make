@@ -1,1226 +1,875 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>まりたんたんメイク</title>
-  <!-- PWA / Android Home Screen meta -->
-  <meta name="theme-color" content="#0D9488">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="mobile-web-app-capable" content="yes">
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts (Noto Sans JP & Inter) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d9488" />
+  <title>まりたんたんメイク（Orange Fitness版）</title>
   <style>
+    :root {
+      --bg: #f0fdfa;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --emerald: #0d9488;
+      --emerald-light: #ccfbf1;
+      --blue: #0284c7;
+      --blue-light: #e0f2fe;
+      --amber: #d97706;
+      --amber-light: #fef3c7;
+      --border: #cbd5e1;
+      --grad: linear-gradient(135deg, #0d9488 0%, #0284c7 100%);
+      --radius: 18px;
+      --shadow: 0 8px 24px rgba(13, 148, 136, 0.10);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
-      font-family: 'Noto Sans JP', 'Inter', sans-serif;
-      background-color: #F8FAFC;
-      -webkit-tap-highlight-color: transparent;
-      overscroll-behavior-y: none;
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding-bottom: 136px;
     }
-    .brand-gradient {
-      background: linear-gradient(135deg, #10B981 0%, #0EA5E9 100%);
+    header {
+      background: var(--grad);
+      color: #fff;
+      padding: 20px 18px 24px;
+      border-bottom-left-radius: 26px;
+      border-bottom-right-radius: 26px;
+      box-shadow: var(--shadow);
     }
-    .brand-gradient-soft {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(14, 165, 233, 0.12) 100%);
+    header .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.22);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
     }
-    .brand-text-gradient {
-      background: linear-gradient(135deg, #0D9488 0%, #0284C7 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    header h1 { margin: 8px 0 4px; font-size: 22px; }
+    header p { margin: 0; font-size: 13px; opacity: 0.94; }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      padding: 14px 16px 6px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(240, 253, 250, 0.92);
+      backdrop-filter: blur(8px);
     }
-    /* Custom checkbox animation */
-    .check-bounce:checked + label .check-circle {
-      background: linear-gradient(135deg, #10B981 0%, #0EA5E9 100%);
+    .tab-btn {
+      flex: 1;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      padding: 10px 6px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--grad);
+      color: #fff;
       border-color: transparent;
-      transform: scale(1.08);
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.22);
     }
-    .check-bounce:checked + label .check-icon {
-      opacity: 1;
-      transform: scale(1);
+
+    main { padding: 10px 16px; max-width: 680px; margin: 0 auto; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .area-grid { display: grid; gap: 12px; }
+    .area-card {
+      background: var(--card);
+      border: 2px solid #e2e8f0;
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: 0.15s ease;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
     }
-    /* Smooth accordion */
-    .accordion-content {
-      transition: max-height 0.3s ease-out, opacity 0.25s ease-out;
-      overflow: hidden;
+    .area-card.selected {
+      border-color: var(--emerald);
+      background: linear-gradient(180deg, #ffffff 0%, #f0fdfa 100%);
+      box-shadow: var(--shadow);
     }
-    /* Confetti canvas */
-    #confetti-canvas {
-      position: fixed;
-      inset: 0;
+    .area-check {
+      width: 24px; height: 24px; border-radius: 8px;
+      border: 2px solid #94a3b8;
+      display: grid; place-items: center;
+      flex-shrink: 0; margin-top: 2px; font-weight: 800; color: #fff;
+    }
+    .area-card.selected .area-check {
+      background: var(--emerald); border-color: var(--emerald);
+    }
+    .area-title { font-weight: 800; font-size: 16px; color: var(--ink); }
+    .area-effect { font-size: 12.5px; color: var(--emerald); font-weight: 700; margin-top: 3px; }
+    .area-machines { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    .primary-btn {
       width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 100;
+      margin-top: 14px;
+      padding: 15px;
+      border: none;
+      border-radius: 16px;
+      background: var(--grad);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow);
     }
-    /* Bottom nav safe area */
-    .pb-safe {
-      padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+    .primary-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .easy-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .easy-btn {
+      flex: 1;
+      padding: 10px 8px;
+      border-radius: 12px;
+      border: 1.5px solid #fcd34d;
+      background: #fffbeb;
+      color: #92400e;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .easy-btn.active {
+      background: var(--amber);
+      color: #fff;
+      border-color: var(--amber);
+    }
+    .easy-btn.cardio-only {
+      border-color: #7dd3fc;
+      background: #f0f9ff;
+      color: #0369a1;
+    }
+
+    .summary-bar {
+      background: var(--blue-light);
+      border: 1px solid #bae6fd;
+      color: #0369a1;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ex-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 15px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      border: 1px solid #e2e8f0;
+    }
+    .ex-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .ex-area {
+      font-size: 11px; font-weight: 800;
+      background: var(--emerald-light); color: #0f766e;
+      padding: 3px 9px; border-radius: 999px;
+    }
+    .ex-name { font-size: 17px; font-weight: 800; margin: 6px 0 2px; }
+    .ex-spec { font-size: 13px; color: var(--blue); font-weight: 700; }
+
+    .move-btns { display: flex; gap: 4px; flex-shrink: 0; }
+    .move-btn {
+      width: 32px; height: 32px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .move-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    .prev-box {
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      border-radius: 10px;
+      padding: 7px 10px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .copy-prev-btn {
+      border: none;
+      background: var(--emerald);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 5px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .subtabs { display: flex; gap: 6px; margin: 12px 0 10px; }
+    .subtab {
+      flex: 1; padding: 8px; border-radius: 10px;
+      border: 1px solid var(--border); background: #f8fafc;
+      font-size: 12.5px; font-weight: 700; color: var(--muted); cursor: pointer;
+    }
+    .subtab.active {
+      background: var(--blue-light); color: #0369a1; border-color: #7dd3fc;
+    }
+    .subpanel { display: none; }
+    .subpanel.active { display: block; }
+
+    .guide-box {
+      background: #f8fafc; border-radius: 14px; padding: 12px;
+      border: 1px solid #e2e8f0;
+    }
+    .guide-tips { margin: 8px 0 0; padding-left: 18px; font-size: 13px; color: var(--ink); line-height: 1.6; }
+
+    .inputs-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+    label { font-size: 11.5px; font-weight: 700; color: var(--muted); display: block; }
+    input[type="text"], textarea {
+      width: 100%; padding: 9px 10px; border-radius: 10px;
+      border: 1.5px solid var(--border); font-size: 14px; margin-top: 3px;
+      font-family: inherit;
+    }
+    .set-checks { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+    .set-chip {
+      padding: 7px 12px; border-radius: 999px;
+      border: 1.5px solid var(--emerald); background: #fff; color: var(--emerald);
+      font-size: 12.5px; font-weight: 800; cursor: pointer;
+    }
+    .set-chip.done { background: var(--emerald); color: #fff; }
+
+    .complete-btn {
+      width: 100%; padding: 15px; border: none; border-radius: 16px;
+      background: #0284c7; color: #fff; font-size: 15px; font-weight: 800;
+      cursor: pointer; margin-top: 8px;
+    }
+
+    .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; }
+    .cal-dow { font-size: 11px; font-weight: 800; color: var(--muted); padding: 4px 0; }
+    .cal-day {
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 12px;
+      padding: 7px 2px; min-height: 54px; font-size: 12px; font-weight: 700;
+      cursor: pointer;
+    }
+    .cal-day.stamped {
+      background: var(--emerald-light); border-color: var(--emerald); color: #0f766e;
+    }
+    .stamp { font-size: 14px; margin-top: 2px; }
+    .memo-preview {
+      margin-top: 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .backup-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .sec-btn {
+      flex: 1;
+      padding: 11px 8px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .mood-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .mood-btn {
+      font-size: 24px;
+      border: 2px solid #e2e8f0;
+      background: #fff;
+      border-radius: 12px;
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+    .mood-btn.selected {
+      border-color: var(--emerald);
+      background: var(--emerald-light);
+    }
+
+    .timer-dock {
+      position: fixed; left: 0; right: 0; bottom: 0;
+      background: rgba(15, 23, 42, 0.94); color: #fff;
+      padding: 10px 14px 14px; z-index: 30;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .timer-time { font-size: 22px; font-weight: 900; font-variant-numeric: tabular-nums; color: #5eead4; }
+    .timer-btns { display: flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
+    .timer-btn {
+      border: none; border-radius: 10px; padding: 8px 10px;
+      font-weight: 800; font-size: 12px; cursor: pointer;
+      background: #0d9488; color: #fff;
+    }
+    .timer-btn.sec { background: #334155; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15,23,42,0.55);
+      display: none; place-items: center; z-index: 50; padding: 20px;
+    }
+    .modal-backdrop.show { display: grid; }
+    .modal-card {
+      background: #fff; border-radius: 24px; padding: 22px 18px;
+      max-width: 390px; width: 100%; text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
     }
   </style>
 </head>
-<body class="text-slate-800 antialiased min-h-screen flex flex-col">
-
-  <!-- Confetti Canvas -->
-  <canvas id="confetti-canvas"></canvas>
-
-  <!-- Header -->
-  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-100 shadow-sm">
-    <div class="max-w-lg mx-auto px-4 h-14 flex items-center justify-between">
-      <div class="flex items-center gap-2">
-        <div class="w-8 h-8 rounded-xl brand-gradient flex items-center justify-center shadow-sm">
-          <!-- Cute sparkle/heart SVG icon -->
-          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.9 5.8a2 2 0 001.3 1.3L21 12l-5.8 1.9a2 2 0 00-1.3 1.3L12 21l-1.9-5.8a2 2 0 00-1.3-1.3L3 12l5.8-1.9a2 2 0 001.3-1.3L12 3z"/>
-          </svg>
-        </div>
-        <h1 class="text-lg font-black tracking-tight brand-text-gradient">まりたんたんメイク</h1>
-      </div>
-      <div id="header-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-teal-700 border border-emerald-200/70">
-        今月 <span id="header-month-count">0</span> 回
-      </div>
-    </div>
+<body>
+  <header>
+    <span class="badge">ORANGE FITNESS 東みよし対応</span>
+    <h1>まりたんたんメイク</h1>
+    <p>ハリ感・ヒップアップ・引き締めのための部位別ボディメイク</p>
   </header>
 
-  <!-- Main Content Container -->
-  <main class="flex-1 max-w-lg w-full mx-auto px-4 pt-4 pb-36">
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="select">1. 部位を選ぶ</button>
+    <button class="tab-btn" data-tab="today">2. 今日のメニュー</button>
+    <button class="tab-btn" data-tab="log">3. きろく</button>
+  </nav>
 
-    <!-- ==================== VIEW 1: メニュー作成 ==================== -->
-    <section id="view-create" class="space-y-4">
-      <div class="rounded-2xl brand-gradient-soft border border-emerald-100 p-4">
-        <p class="text-sm font-bold text-teal-800 flex items-center gap-1.5">
-          <span>✨</span> 今日はどこをキレイにする？
-        </p>
-        <p class="text-xs text-slate-600 mt-1 leading-relaxed">
-          やりたい部位をいくつか選んでね。複数選ぶと、40〜60分で終わるようにセット数を自動で調整するよ！
-        </p>
-      </div>
-
-      <!-- Target Area Cards (Rendered by JS) -->
-      <div id="area-cards-container" class="grid grid-cols-1 gap-3"></div>
-
-      <!-- Create Button Bar -->
-      <div class="pt-2">
-        <button id="btn-generate-menu" onclick="generateMenuAndSwitch()" class="w-full py-4 rounded-2xl brand-gradient text-white font-bold text-base shadow-lg shadow-teal-500/25 active:scale-[0.98] transition-all flex items-center justify-center gap-2 disabled:opacity-40 disabled:pointer-events-none">
-          <span>今日のメニューを作る！</span>
-          <span id="selected-count-pill" class="bg-white/25 text-white text-xs px-2.5 py-0.5 rounded-full">0部位選択中</span>
-        </button>
-      </div>
+  <main>
+    <section id="panel-select" class="panel active">
+      <div class="area-grid" id="area-grid"></div>
+      <button class="primary-btn" id="build-btn" disabled>今日のメニューを作る！</button>
     </section>
 
-    <!-- ==================== VIEW 2: 今日のメニュー ==================== -->
-    <section id="view-workout" class="hidden space-y-4">
-      <!-- Empty state if no menu generated -->
-      <div id="workout-empty" class="hidden text-center py-12 px-4 bg-white rounded-3xl border border-slate-100 shadow-sm">
-        <div class="w-16 h-16 mx-auto rounded-full bg-emerald-50 flex items-center justify-center text-3xl mb-3">🌿</div>
-        <p class="font-bold text-slate-700">まだメニューが作られていません</p>
-        <p class="text-xs text-slate-500 mt-1 mb-5">「メニュー作成」から今日の部位を選んでね！</p>
-        <button onclick="switchTab('create')" class="px-6 py-2.5 rounded-full brand-gradient text-white text-sm font-bold shadow-md">
-          部位を選びに行く
-        </button>
+    <section id="panel-today" class="panel">
+      <div class="easy-row">
+        <button class="easy-btn" id="easy-toggle" onclick="toggleEasyMode()">今日ちょっとしんどい（軽め）</button>
+        <button class="easy-btn cardio-only" onclick="switchToCardioOnly()">有酸素だけにする</button>
+      </div>
+      <div class="summary-bar" id="summary-bar">
+        <span>まずは「1. 部位を選ぶ」から作成してください</span>
+      </div>
+      <div id="today-list"></div>
+      <button class="complete-btn" id="complete-btn" style="display:none;">今日のトレーニング完了！スタンプを押す</button>
+    </section>
+
+    <section id="panel-log" class="panel">
+      <div class="ex-card">
+        <div class="cal-header">
+          <strong id="cal-title"></strong>
+          <span class="ex-area" id="cal-count">0回達成</span>
+        </div>
+        <div class="cal-grid" id="cal-grid"></div>
+        <div class="memo-preview" id="memo-preview">日付をタップすると「ごほうび・ひとこと」メモが見られます</div>
       </div>
 
-      <!-- Active workout header summary -->
-      <div id="workout-active-container" class="space-y-4">
-        <div class="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm flex items-center justify-between gap-3">
-          <div>
-            <p class="text-[11px] font-bold text-teal-600 uppercase tracking-wider">TODAY'S MENU</p>
-            <h2 id="workout-summary-title" class="text-base font-bold text-slate-800 mt-0.5">お尻・有酸素</h2>
-            <p id="workout-summary-note" class="text-xs text-slate-500 mt-0.5">目安：約40分</p>
-          </div>
-          <div class="text-right shrink-0">
-            <div class="text-xs font-bold text-slate-400">達成</div>
-            <div class="text-xl font-black brand-text-gradient"><span id="done-count">0</span><span class="text-sm text-slate-400 font-bold">/<span id="total-count">0</span></span></div>
-          </div>
-        </div>
-
-        <!-- Exercise Cards (Rendered by JS) -->
-        <div id="exercise-list-container" class="space-y-3.5"></div>
-
-        <!-- Complete Workout Button -->
-        <div class="pt-3 pb-2">
-          <button onclick="completeTodayWorkout()" class="w-full py-4 rounded-2xl brand-gradient text-white font-bold text-base shadow-lg shadow-sky-500/25 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
-            <span>🎉</span>
-            <span>今日のトレーニング完了！</span>
-          </button>
-          <p class="text-center text-[11px] text-slate-400 mt-2">完了するとカレンダーにスタンプがつくよ</p>
+      <div class="ex-card">
+        <strong style="font-size:14px;">データのバックアップ</strong>
+        <p style="font-size:12px;color:#475569;margin:4px 0 0;">機種変更やブラウザ削除に備えて保存・復元できます。</p>
+        <div class="backup-row">
+          <button class="sec-btn" onclick="exportData()">JSONで書き出し</button>
+          <label class="sec-btn" style="margin:0;">
+            JSONから復元
+            <input type="file" accept=".json,application/json" style="display:none;" onchange="importData(event)" />
+          </label>
         </div>
       </div>
     </section>
-
-    <!-- ==================== VIEW 3: きろく ==================== -->
-    <section id="view-history" class="hidden space-y-4">
-      <!-- Monthly stats card -->
-      <div class="rounded-3xl brand-gradient p-5 text-white shadow-lg shadow-teal-500/20 relative overflow-hidden">
-        <div class="absolute -right-6 -top-6 w-28 h-28 bg-white/10 rounded-full"></div>
-        <div class="absolute right-8 -bottom-8 w-20 h-20 bg-white/10 rounded-full"></div>
-        <div class="relative z-10 flex items-center justify-between">
-          <div>
-            <p class="text-xs font-medium text-white/90">今月のジム回数</p>
-            <div class="flex items-baseline gap-1 mt-1">
-              <span id="stats-month-count" class="text-4xl font-black">0</span>
-              <span class="text-sm font-bold text-white/90">回</span>
-            </div>
-          </div>
-          <div class="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-3xl">
-            💎
-          </div>
-        </div>
-        <p id="encouraging-msg" class="relative z-10 text-xs font-medium text-white/95 mt-3 bg-white/15 rounded-xl px-3 py-2">
-          今日も自分のペースで、少しずつキレイを積み重ねようね！
-        </p>
-      </div>
-
-      <!-- Calendar Card -->
-      <div class="bg-white rounded-3xl p-4 border border-slate-100 shadow-sm">
-        <div class="flex items-center justify-between mb-4 px-1">
-          <button onclick="changeCalendarMonth(-1)" class="w-8 h-8 rounded-full bg-slate-50 hover:bg-slate-100 flex items-center justify-center text-slate-600 active:scale-90 transition">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
-          </button>
-          <h3 id="calendar-month-label" class="text-base font-bold text-slate-800">2027年1月</h3>
-          <button onclick="changeCalendarMonth(1)" class="w-8 h-8 rounded-full bg-slate-50 hover:bg-slate-100 flex items-center justify-center text-slate-600 active:scale-90 transition">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-          </button>
-        </div>
-
-        <!-- Day headers -->
-        <div class="grid grid-cols-7 text-center text-[11px] font-bold text-slate-400 mb-2">
-          <div class="text-rose-400">日</div><div>月</div><div>火</div><div>水</div><div>木</div><div>金</div><div class="text-sky-400">土</div>
-        </div>
-        <!-- Calendar Grid -->
-        <div id="calendar-grid" class="grid grid-cols-7 gap-1.5 text-center"></div>
-      </div>
-
-      <!-- Recent Logs List -->
-      <div class="bg-white rounded-3xl p-4 border border-slate-100 shadow-sm">
-        <h3 class="text-sm font-bold text-slate-700 mb-3 flex items-center gap-1.5">
-          <span>📝</span> さいきんのきろく
-        </h3>
-        <div id="recent-logs-container" class="space-y-2.5"></div>
-      </div>
-    </section>
-
   </main>
 
-  <!-- Floating Interval Timer Bar (Shown only on workout view) -->
-  <div id="timer-bar" class="hidden fixed bottom-16 left-0 right-0 z-30 px-3 pb-2 pointer-events-none">
-    <div class="max-w-lg mx-auto bg-slate-900/92 backdrop-blur-md text-white rounded-2xl p-2.5 shadow-xl pointer-events-auto border border-white/10">
-      <div class="flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5 pl-1">
-          <div class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" id="timer-dot"></div>
-          <div>
-            <div class="text-[10px] text-slate-300 leading-none">休憩タイマー</div>
-            <div id="timer-display" class="text-lg font-black font-mono tracking-wider leading-tight">00:00</div>
-          </div>
-        </div>
-        <div class="flex items-center gap-1.5">
-          <button onclick="startTimer(60)" class="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-xs font-bold transition">60秒</button>
-          <button onclick="startTimer(90)" class="px-3 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-400 active:scale-95 text-xs font-bold transition">90秒</button>
-          <button onclick="resetTimer()" class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 text-xs font-bold transition">リセット</button>
-        </div>
-      </div>
-      <!-- Progress bar -->
-      <div class="w-full h-1 bg-white/15 rounded-full mt-2 overflow-hidden">
-        <div id="timer-progress" class="h-full brand-gradient w-0 transition-all duration-1000 linear"></div>
-      </div>
+  <div class="timer-dock">
+    <div>
+      <div style="font-size:11px;opacity:.8;">休憩タイマー</div>
+      <div class="timer-time" id="timer-display">01:00</div>
+    </div>
+    <div class="timer-btns">
+      <button class="timer-btn sec" onclick="setTimer(30)">30秒</button>
+      <button class="timer-btn sec" onclick="setTimer(60)">60秒</button>
+      <button class="timer-btn sec" onclick="setTimer(90)">90秒</button>
+      <button class="timer-btn" id="timer-toggle" onclick="toggleTimer()">開始</button>
     </div>
   </div>
 
-  <!-- Bottom Navigation Bar -->
-  <nav class="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200/80 pb-safe shadow-[0_-4px_20px_rgba(15,23,42,0.05)]">
-    <div class="max-w-lg mx-auto grid grid-cols-3 h-16">
-      <button onclick="switchTab('create')" id="nav-create" class="flex flex-col items-center justify-center gap-1 text-teal-600 font-bold transition">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
-        </svg>
-        <span class="text-[11px]">メニュー作成</span>
-      </button>
-      <button onclick="switchTab('workout')" id="nav-workout" class="flex flex-col items-center justify-center gap-1 text-slate-400 font-medium transition relative">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
-        </svg>
-        <span class="text-[11px]">今日のメニュー</span>
-        <span id="nav-workout-dot" class="hidden absolute top-2 right-[28%] w-2 h-2 rounded-full bg-emerald-500"></span>
-      </button>
-      <button onclick="switchTab('history')" id="nav-history" class="flex flex-col items-center justify-center gap-1 text-slate-400 font-medium transition">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-        </svg>
-        <span class="text-[11px]">きろく</span>
-      </button>
-    </div>
-  </nav>
-
-  <!-- Custom Modal (No alert/confirm) -->
-  <div id="modal-overlay" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl transform transition-all">
-      <div id="modal-emoji" class="text-5xl mb-3">🎉</div>
-      <h3 id="modal-title" class="text-xl font-black brand-text-gradient">おつかれさま！</h3>
-      <p id="modal-message" class="text-sm text-slate-600 mt-2 leading-relaxed">
-        今日のトレーニングをきろくしたよ！また一歩キレイに近づいたね✨
+  <div class="modal-backdrop" id="modal">
+    <div class="modal-card">
+      <div style="font-size:40px;">✨💎✨</div>
+      <h2 style="margin:6px 0 4px;color:#0d9488;">おつかれさま！</h2>
+      <p style="margin:0 0 10px;font-size:13px;color:#475569;">
+        今日の気分とひとことを残してスタンプを押そう
       </p>
-      <button onclick="closeModal()" class="mt-6 w-full py-3.5 rounded-2xl brand-gradient text-white font-bold shadow-md active:scale-95 transition">
-        やったね！閉じる
-      </button>
+      <div class="mood-row" id="mood-row">
+        <button class="mood-btn selected" data-mood="💎">💎</button>
+        <button class="mood-btn" data-mood="😊">😊</button>
+        <button class="mood-btn" data-mood="🔥">🔥</button>
+        <button class="mood-btn" data-mood="🫠">🫠</button>
+      </div>
+      <textarea id="day-memo-input" rows="2" placeholder="例：お尻に効いた！帰りにアイス食べたい"></textarea>
+      <button class="primary-btn" onclick="saveCompletion()">スタンプを押して閉じる</button>
     </div>
   </div>
 
   <script>
-    // ==========================================
-    // 1. DATA DEFINITIONS (Target Areas & SVGs)
-    // ==========================================
-    const TARGET_AREAS = [
+    const AREAS = [
+      { id: 'glute', title: 'お尻（ヒップ・ハリ）', effect: 'ヒップアップ・後ろ姿にハリ・骨盤安定', machinesText: 'アブダクター', minutes: 10 },
+      { id: 'legs', title: '脚（美脚・引き締め）', effect: 'むくみ改善・もも裏＆前もものライン整え', machinesText: 'レッグプレス / アダクター / レッグカール / レッグエクステンション', minutes: 20 },
+      { id: 'back', title: '背中・姿勢', effect: '猫背改善・デコルテ美人・後ろ姿スッキリ', machinesText: 'ラットプルダウン / シーテッドロウ / トランクエクステンション', minutes: 18 },
+      { id: 'abs', title: 'お腹（くびれ）', effect: 'ぽっこりお腹ケア・体幹＆姿勢サポート', machinesText: 'アブドミナル / レッグレイズ', minutes: 12 },
+      { id: 'shoulder', title: '肩（スッキリ見え）', effect: '肩まわりのもたつき軽減・服がキレイに見える', machinesText: 'ショルダープレス', minutes: 8 },
+      { id: 'cardio_walk', title: '有酸素：傾斜ウォーキング', effect: '脂肪燃焼・ヒップ＆もも裏のハリ・むくみケア', machinesText: 'トレッドミル（傾斜歩き）', minutes: 20 },
+      { id: 'cardio_run', title: '有酸素：傾斜ランニング', effect: '心肺持久力アップ・短時間での脂肪燃焼・引き締め', machinesText: 'トレッドミル（傾斜走り）', minutes: 15 }
+    ];
+
+    const EXERCISES = [
       {
-        id: 'hip',
-        name: 'お尻（ヒップ）',
-        emoji: '🍑',
-        benefit: 'ヒップアップ・脚長効果・後ろ姿にハリ',
-        colorClass: 'from-emerald-400 to-teal-500',
-        exercises: [
-          {
-            id: 'hip_thrust',
-            name: 'ヒップスラスト（マシン/スミス）',
-            reps: '12〜15回',
-            defaultSets: 3,
-            type: 'strength',
-            steps: [
-              'ベンチに肩甲骨のあたりをのせ、パッドを脚の付け根に当てます。',
-              'かかとで床を押しながら、お尻をギュッと締めて真上に持ち上げます。',
-              '息を吐きながら上げ、頂点で1秒キープしてからゆっくり下ろします。'
-            ],
-            svg: getExerciseSvg('hip_thrust')
-          },
-          {
-            id: 'hip_abduction',
-            name: 'ヒップアブダクション',
-            reps: '15〜20回',
-            defaultSets: 3,
-            type: 'strength',
-            steps: [
-              'イスに深く座り、背筋をスッと伸ばしてパッドに膝の外側をつけます。',
-              '息を吐きながら、お尻の横の筋肉を意識して両脚をゆっくり大きく開きます。',
-              '戻すときは重りが落ちきらないようにコントロールしながら閉じます。'
-            ],
-            svg: getExerciseSvg('hip_abduction')
-          }
-        ]
+        id: 'abductor', area: 'glute', areaLabel: 'お尻',
+        name: 'アブダクター', defaultReps: '15〜20回', baseSets: 3, minEst: 10,
+        tips: ['背もたれに軽く寄りかかり、つま先は正面〜やや外向き。', '反動をつけず、お尻の外側がキュッと縮む位置で1秒キープ。', '戻すときは脚を閉じきらず、負荷を逃がさないのがコツ。'],
+        svg: `<svg viewBox="0 0 260 110" width="100%" height="110"><rect x="20" y="20" width="220" height="72" rx="14" fill="#e0f2fe"/><rect x="72" y="34" width="16" height="48" rx="6" fill="#0f172a"/><rect x="72" y="72" width="54" height="12" rx="6" fill="#0f172a"/><circle cx="96" cy="40" r="10" fill="#0f172a"/><path d="M96 50 L96 76" stroke="#0f172a" stroke-width="9" stroke-linecap="round"/><path d="M100 76 L156 54" stroke="#0d9488" stroke-width="9" stroke-linecap="round"/><path d="M100 76 L150 90" stroke="#0284c7" stroke-width="8" stroke-linecap="round"/><path d="M158 50 L184 42" stroke="#0d9488" stroke-width="3.5" stroke-linecap="round"/><polygon points="188,40 179,39 182,48" fill="#0d9488"/><text x="194" y="64" font-size="11" font-weight="700" fill="#0f766e">開く！</text></svg>`
       },
       {
-        id: 'legs',
-        name: '脚（美脚・引き締め）',
-        emoji: '🦵',
-        benefit: 'むくみ改善・太もも引き締め・代謝UP',
-        colorClass: 'from-teal-400 to-cyan-500',
-        exercises: [
-          {
-            id: 'leg_press',
-            name: 'レッグプレス',
-            reps: '12〜15回',
-            defaultSets: 3,
-            type: 'strength',
-            steps: [
-              '足を肩幅に開いてプレートの中央〜やや上に置きます（お尻にも効きます）。',
-              '息を吐きながら、かかとで押すように脚を伸ばします（膝は伸ばしきらない）。',
-              '息を吸いながら、膝が90度くらいになるまでゆっくり戻します。'
-            ],
-            svg: getExerciseSvg('leg_press')
-          },
-          {
-            id: 'leg_extension',
-            name: 'レッグエクステンション',
-            reps: '15回',
-            defaultSets: 3,
-            type: 'strength',
-            steps: [
-              '深く座り、足首の少し上にパッドが当たるように調整します。',
-              'グリップを軽く握って腰を固定し、息を吐きながら脚を前に伸ばします。',
-              '太ももの前側がキュッと引き締まるのを感じながら、ゆっくり下ろします。'
-            ],
-            svg: getExerciseSvg('leg_extension')
-          }
-        ]
+        id: 'leg_press', area: 'legs', areaLabel: '脚',
+        name: 'レッグプレス', defaultReps: '12〜15回', baseSets: 3, minEst: 12,
+        tips: ['お尻と腰がシートから浮かない位置に座る。', '足は肩幅くらいでプレート中央〜やや高めに置くとお尻＆もも裏に効きやすい。', '膝を伸ばしきらず、ロック手前で止める。'],
+        svg: `<svg viewBox="0 0 260 110" width="100%" height="110"><rect x="20" y="20" width="220" height="72" rx="14" fill="#f0fdfa"/><line x1="65" y1="84" x2="120" y2="56" stroke="#334155" stroke-width="8" stroke-linecap="round"/><line x1="175" y1="30" x2="152" y2="86" stroke="#0f172a" stroke-width="8" stroke-linecap="round"/><circle cx="84" cy="54" r="9" fill="#0f172a"/><path d="M88 62 L116 74 L158 58" stroke="#0d9488" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M134 45 L154 36" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round"/><polygon points="158,34 149,34 152,42" fill="#0284c7"/><text x="184" y="60" font-size="11" font-weight="700" fill="#0369a1">押す</text></svg>`
       },
       {
-        id: 'back',
-        name: '背中・姿勢',
-        emoji: '✨',
-        benefit: '猫背・巻き肩改善・デコルテ美人',
-        colorClass: 'from-sky-400 to-blue-500',
-        exercises: [
-          {
-            id: 'lat_pulldown',
-            name: 'ラットプルダウン',
-            reps: '12〜15回',
-            defaultSets: 3,
-            type: 'strength',
-            steps: [
-              'バーを肩幅より広めに握り、太ももをパッドでしっかり固定します。',
-              '胸を軽く張り、息を吐きながらバーを鎖骨のあたりへ引き下げます。',
-              '肩甲骨を寄せる意識で、肩がすくまないようにゆっくり戻します。'
-            ],
-            svg: getExerciseSvg('lat_pulldown')
-          },
-          {
-            id: 'seated_row',
-            name: 'シーテッドロウ',
-            reps: '12〜15回',
-            defaultSets: 3,
-            type: 'strength',
-            steps: [
-              '背筋を伸ばして座り、お腹を軽くへこませた姿勢をキープします。',
-              '息を吐きながら、肘を後ろに引いておへそのあたりにグリップを引きつけます。',
-              '背中の真ん中でペンを挟むようにキュッと寄せて、ゆっくり戻します。'
-            ],
-            svg: getExerciseSvg('seated_row')
-          }
-        ]
+        id: 'adductor', area: 'legs', areaLabel: '脚',
+        name: 'アダクター', defaultReps: '15〜20回', baseSets: 2, minEst: 8,
+        tips: ['内ももの引き締め・脚のライン整えに◎。', 'パッドをゆっくり閉じ、内側が張るところで1秒キープ。'],
+        svg: `<svg viewBox="0 0 260 110" width="100%" height="110"><rect x="20" y="20" width="220" height="72" rx="14" fill="#e0f2fe"/><circle cx="96" cy="40" r="10" fill="#0f172a"/><path d="M96 50 L96 76" stroke="#0f172a" stroke-width="9" stroke-linecap="round"/><path d="M100 76 L156 72" stroke="#0d9488" stroke-width="9" stroke-linecap="round"/><path d="M174 52 L156 66" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round"/><polygon points="152,69 161,68 156,60" fill="#0284c7"/><text x="166" y="46" font-size="11" font-weight="700" fill="#0369a1">閉じる</text></svg>`
       },
       {
-        id: 'abs',
-        name: 'お腹（くびれ）',
-        emoji: '💎',
-        benefit: 'お腹引き締め・ぽっこり解消・腰痛予防',
-        colorClass: 'from-emerald-500 to-sky-500',
-        exercises: [
-          {
-            id: 'abdominal_crunch',
-            name: 'アブドミナルクランチ',
-            reps: '15〜20回',
-            defaultSets: 3,
-            type: 'strength',
-            steps: [
-              'イスに深く座り、お腹に少し力を入れて背中をシートにつけます。',
-              '息を全部吐ききりながら、おへそをのぞき込むように上半身を丸めます。',
-              '腕の力ではなく、お腹の力でゆっくり元の姿勢に戻ります。'
-            ],
-            svg: getExerciseSvg('abdominal_crunch')
-          },
-          {
-            id: 'plank',
-            name: 'プランク',
-            reps: '30〜45秒',
-            defaultSets: 2,
-            type: 'time',
-            steps: [
-              '肩の真下に肘をつき、つま先を立てて体を持ち上げます。',
-              '頭からかかとまでが一直線になるように、お尻と下腹にギュッと力を入れます。',
-              '腰が反らないように気をつけて、自然な呼吸を続けながらキープします。'
-            ],
-            svg: getExerciseSvg('plank')
-          }
-        ]
+        id: 'leg_curl', area: 'legs', areaLabel: '脚',
+        name: 'レッグカール', defaultReps: '12〜15回', baseSets: 2, minEst: 8,
+        tips: ['うつぶせで膝の軸とマシンの回転軸を合わせる。', 'もも裏を折り畳むイメージで上げ、下ろすときは3秒かける。'],
+        svg: `<svg viewBox="0 0 260 110" width="100%" height="110"><rect x="20" y="20" width="220" height="72" rx="14" fill="#f0fdfa"/><rect x="52" y="54" width="102" height="12" rx="6" fill="#334155"/><circle cx="66" cy="45" r="9" fill="#0f172a"/><path d="M154 60 L132 32" stroke="#0d9488" stroke-width="8" stroke-linecap="round"/><path d="M166 56 L152 38" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round"/><polygon points="149,34 150,43 158,38" fill="#0284c7"/><text x="172" y="46" font-size="11" font-weight="700" fill="#0f766e">曲げる</text></svg>`
       },
       {
-        id: 'cardio',
-        name: '有酸素（脂肪燃焼）',
-        emoji: '💧',
-        benefit: '体脂肪ダウン・ストレス発散・冷え性対策',
-        colorClass: 'from-cyan-400 to-blue-500',
-        exercises: [
-          {
-            id: 'incline_walk',
-            name: '傾斜ウォーキング（勾配5〜8%）',
-            reps: '20〜30分',
-            defaultSets: 1,
-            type: 'cardio',
-            steps: [
-              'ランニングマシンの傾斜（インクライン）を5〜8%、速度は早歩き（4.5〜5.5km/h）にします。',
-              '手すりにつかまらず、背筋を伸ばして腕を後ろに大きく振りながら歩きます。',
-              'かかとから着地してお尻を使うと、美脚＆脂肪燃焼に効果的です。'
-            ],
-            svg: getExerciseSvg('incline_walk')
-          },
-          {
-            id: 'aero_bike',
-            name: 'エアロバイク',
-            reps: '20分',
-            defaultSets: 1,
-            type: 'cardio',
-            steps: [
-              'ペダルが一番下に来たときに、膝が軽く曲がる高さにサドルを合わせます。',
-              '負荷は「おしゃべりしながら少し汗ばむくらい」の軽め〜中程度に設定します。',
-              '一定のペースを保ってリズミカルにこぎ続けます。'
-            ],
-            svg: getExerciseSvg('aero_bike')
-          }
-        ]
+        id: 'leg_ext', area: 'legs', areaLabel: '脚',
+        name: 'レッグエクステンション', defaultReps: '15回', baseSets: 2, minEst: 7,
+        tips: ['前もものハリ出し・膝まわりの安定に。', 'つま先を少し上向きにし、上がりきった所で1秒止める。'],
+        svg: `<svg viewBox="0 0 260 110" width="100%" height="110"><rect x="20" y="20" width="220" height="72" rx="14" fill="#e0f2fe"/><circle cx="96" cy="40" r="10" fill="#0f172a"/><path d="M96 50 L96 76 L158 52" stroke="#0d9488" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M148 70 L172 58" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round"/><polygon points="176,56 167,56 171,64" fill="#0284c7"/><text x="180" y="76" font-size="11" font-weight="700" fill="#0369a1">伸ばす</text></svg>`
+      },
+      {
+        id: 'lat_pulldown', area: 'back', areaLabel: '背中',
+        name: 'ラットプルダウン', defaultReps: '12〜15回', baseSets: 3, minEst: 10,
+        tips: ['腕で引くのではなく、肘を脇腹へ引き下ろす意識。', '胸を少し張り、鎖骨〜あご下あたりまで引く。'],
+        svg: `<svg viewBox="0 0 260 110" width="100%" height="110"><rect x="20" y="20" width="220" height="72" rx="14" fill="#f0fdfa"/><circle cx="130" cy="46" r="9" fill="#0f172a"/><line x1="130" y1="55" x2="130" y2="84" stroke="#0f172a" stroke-width="8" stroke-linecap="round"/><path d="M84 62 L130 62 L176 62" stroke="#0d9488" stroke-width="7" stroke-linecap="round"/><path d="M130 34 L130 52" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round"/><polygon points="130,56 125,48 135,48" fill="#0284c7"/><text x="185" y="66" font-size="11" font-weight="700" fill="#0f766e">引く</text></svg>`
+      },
+      {
+        id: 'seated_row', area: 'back', areaLabel: '背中',
+        name: 'シーテッドロウ', defaultReps: '12〜15回', baseSets: 2, minEst: 8,
+        tips: ['肩甲骨を寄せるイメージでグリップをみぞおちへ。', '戻すときは背中が丸まりきらない範囲でコントロール。'],
+        svg: `<svg viewBox="0 0 260 110" width="100%" height="110"><rect x="20" y="20" width="220" height="72" rx="14" fill="#e0f2fe"/><circle cx="96" cy="42" r="9" fill="#0f172a"/><line x1="96" y1="51" x2="96" y2="78" stroke="#0f172a" stroke-width="8" stroke-linecap="round"/><line x1="96" y1="78" x2="152" y2="78" stroke="#0f172a" stroke-width="8" stroke-linecap="round"/><line x1="104" y1="60" x2="156" y2="60" stroke="#0d9488" stroke-width="6" stroke-linecap="round"/><path d="M168 60 L144 60" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round"/><polygon points="140,60 148,55 148,65" fill="#0284c7"/></svg>`
+      },
+      {
+        id: 'trunk_ext', area: 'back', areaLabel: '背中',
+        name: 'トランクエクステンション', defaultReps: '15回', baseSets: 2, minEst: 7,
+        tips: ['腰を反らしすぎず、背中の下部が軽く張るところまで。', '反動を使わず、ゆっくり上体を起こす。'],
+        svg: `<svg viewBox="0 0 260 110" width="100%" height="110"><rect x="20" y="20" width="220" height="72" rx="14" fill="#f0fdfa"/><rect x="115" y="45" width="16" height="40" rx="6" fill="#334155"/><path d="M122 72 L96 44" stroke="#0d9488" stroke-width="8" stroke-linecap="round"/><circle cx="92" cy="39" r="8" fill="#0f172a"/><path d="M78 54 L94 34" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round"/></svg>`
+      },
+      {
+        id: 'abdominal', area: 'abs', areaLabel: 'お腹',
+        name: 'アブドミナル', defaultReps: '15〜20回', baseSets: 3, minEst: 8,
+        tips: ['みぞおちを丸め込むように前へ倒す。', '首や腕で引っ張らず、お腹の力で戻す。'],
+        svg: `<svg viewBox="0 0 260 110" width="100%" height="110"><rect x="20" y="20" width="220" height="72" rx="14" fill="#e0f2fe"/><circle cx="122" cy="48" r="9" fill="#0f172a"/><path d="M122 57 Q132 72 118 82" stroke="#0d9488" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M104 52 L116 62" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round"/><polygon points="120,65 116,57 111,64" fill="#0284c7"/></svg>`
+      },
+      {
+        id: 'leg_raise', area: 'abs', areaLabel: 'お腹',
+        name: 'レッグレイズ', defaultReps: '10〜15回', baseSets: 2, minEst: 7,
+        tips: ['肘と背もたれで体を安定させ、膝を軽く曲げて持ち上げる。', '下ろすときに腰が反らない範囲でストップ。'],
+        svg: `<svg viewBox="0 0 260 110" width="100%" height="110"><rect x="20" y="20" width="220" height="72" rx="14" fill="#f0fdfa"/><circle cx="105" cy="42" r="9" fill="#0f172a"/><path d="M105 51 L105 78 L154 58" stroke="#0d9488" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M148 80 L166 66" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round"/></svg>`
+      },
+      {
+        id: 'shoulder_press', area: 'shoulder', areaLabel: '肩',
+        name: 'ショルダープレス', defaultReps: '12〜15回', baseSets: 2, minEst: 8,
+        tips: ['軽めの重量から始めて、肩のラインをきれいに整える。', '耳の横に腕がくる位置まで真上へ押し上げる。'],
+        svg: `<svg viewBox="0 0 260 110" width="100%" height="110"><rect x="20" y="20" width="220" height="72" rx="14" fill="#e0f2fe"/><circle cx="130" cy="60" r="9" fill="#0f172a"/><line x1="130" y1="69" x2="130" y2="88" stroke="#0f172a" stroke-width="8" stroke-linecap="round"/><path d="M106 60 L106 32 M154 60 L154 32" stroke="#0d9488" stroke-width="7" stroke-linecap="round"/><text x="175" y="54" font-size="11" font-weight="700" fill="#0369a1">上げる</text></svg>`
+      },
+      {
+        id: 'treadmill_walk', area: 'cardio_walk', areaLabel: '有酸素・歩',
+        name: 'トレッドミル（傾斜ウォーキング）', defaultReps: '20〜30分', baseSets: 1, minEst: 20,
+        tips: ['走るより膝への負担が少なく、ヒップ＆もも裏に効きやすい。', '速度は4.0〜5.5km/h目安、傾斜は3〜7%から無理なく。'],
+        svg: `<svg viewBox="0 0 260 110" width="100%" height="110"><rect x="20" y="20" width="220" height="72" rx="14" fill="#f0fdfa"/><line x1="48" y1="84" x2="206" y2="66" stroke="#0f172a" stroke-width="7" stroke-linecap="round"/><circle cx="128" cy="40" r="8" fill="#0f172a"/><path d="M128 48 L122 68 L104 78 M122 68 L142 74" stroke="#0d9488" stroke-width="7" fill="none" stroke-linecap="round"/><text x="162" y="45" font-size="11" font-weight="700" fill="#0f766e">傾斜ウォーク</text></svg>`
+      },
+      {
+        id: 'treadmill_run', area: 'cardio_run', areaLabel: '有酸素・走',
+        name: 'トレッドミル（傾斜ランニング）', defaultReps: '10〜20分', baseSets: 1, minEst: 15,
+        tips: ['まずは2〜3分のウォーキングで温まってからペースを上げる。', '傾斜は1〜4%程度で前傾しすぎず、リズム重視で走る。'],
+        svg: `<svg viewBox="0 0 260 110" width="100%" height="110"><rect x="20" y="20" width="220" height="72" rx="14" fill="#e0f2fe"/><line x1="48" y1="84" x2="206" y2="66" stroke="#0f172a" stroke-width="7" stroke-linecap="round"/><circle cx="132" cy="36" r="8" fill="#0f172a"/><path d="M132 44 L120 64 L96 70 M120 64 L148 56" stroke="#0284c7" stroke-width="7" fill="none" stroke-linecap="round"/><text x="164" y="44" font-size="11" font-weight="700" fill="#0369a1">傾斜ラン</text></svg>`
       }
     ];
 
-    // Custom Inline SVG Generator (Cute, clear stick-figure form illustrations)
-    function getExerciseSvg(id) {
-      const commonHead = (cx, cy) => `<circle cx="${cx}" cy="${cy}" r="8" fill="#0F172A"/>`;
-      const arrowMarker = `
-        <defs>
-          <marker id="arr-${id}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#0EA5E9"/>
-          </marker>
-        </defs>`;
+    const STORE_KEY = 'maritantan_orange_v3';
+    let state = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+    function normalizeState() {
+      state.selectedAreas = state.selectedAreas || ['glute', 'legs'];
+      state.plan = state.plan || [];
+      state.records = state.records || {};
+      state.lastRecords = state.lastRecords || {};
+      state.stamps = state.stamps || {};
+      state.dayMemos = state.dayMemos || {};
+      state.easyMode = !!state.easyMode;
+    }
+    normalizeState();
 
-      switch(id) {
-        case 'hip_thrust':
-          return `<svg viewBox="0 0 240 130" class="w-full h-32 rounded-xl bg-slate-50 border border-slate-100">
-            ${arrowMarker}
-            <!-- Bench & Ground -->
-            <rect x="20" y="65" width="50" height="45" rx="6" fill="#CBD5E1"/>
-            <line x1="10" y1="110" x2="230" y2="110" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
-            <!-- Body lying & thrusting -->
-            ${commonHead(62, 50)}
-            <path d="M72 60 L125 65" stroke="#0F172A" stroke-width="8" stroke-linecap="round"/>
-            <!-- Target Hip Highlight -->
-            <circle cx="125" cy="65" r="14" fill="#10B981" fill-opacity="0.35"/>
-            <circle cx="125" cy="65" r="7" fill="#10B981"/>
-            <!-- Legs -->
-            <path d="M125 65 L170 65 L172 108" stroke="#0F172A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-            <!-- Barbell/Pad -->
-            <circle cx="125" cy="54" r="6" fill="#0284C7"/>
-            <!-- Upward Arrow -->
-            <path d="M125 42 L125 18" stroke="#0EA5E9" stroke-width="3" stroke-linecap="round" marker-end="url(#arr-${id})"/>
-            <text x="136" y="28" font-size="11" font-weight="bold" fill="#0284C7">お尻UP!</text>
-          </svg>`;
+    function save() { localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
 
-        case 'hip_abduction':
-          return `<svg viewBox="0 0 240 130" class="w-full h-32 rounded-xl bg-slate-50 border border-slate-100">
-            ${arrowMarker}
-            <!-- Top-down/Front view seat -->
-            <rect x="95" y="25" width="50" height="35" rx="10" fill="#CBD5E1"/>
-            <!-- Body hips highlight -->
-            <circle cx="120" cy="48" r="18" fill="#10B981" fill-opacity="0.3"/>
-            <circle cx="120" cy="48" r="9" fill="#0F172A"/>
-            <!-- Legs opening -->
-            <path d="M112 52 L65 88" stroke="#0F172A" stroke-width="8" stroke-linecap="round"/>
-            <path d="M128 52 L175 88" stroke="#0F172A" stroke-width="8" stroke-linecap="round"/>
-            <!-- Pads -->
-            <rect x="52" y="75" width="10" height="22" rx="4" fill="#10B981" transform="rotate(-35 57 86)"/>
-            <rect x="178" y="75" width="10" height="22" rx="4" fill="#10B981" transform="rotate(35 183 86)"/>
-            <!-- Arrows outward -->
-            <path d="M55 62 L30 50" stroke="#0EA5E9" stroke-width="3" stroke-linecap="round" marker-end="url(#arr-${id})"/>
-            <path d="M185 62 L210 50" stroke="#0EA5E9" stroke-width="3" stroke-linecap="round" marker-end="url(#arr-${id})"/>
-            <text x="86" y="114" font-size="11" font-weight="bold" fill="#0284C7">外に大きく開く</text>
-          </svg>`;
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+        if (btn.dataset.tab === 'log') renderCalendar();
+      });
+    });
 
-        case 'leg_press':
-          return `<svg viewBox="0 0 240 130" class="w-full h-32 rounded-xl bg-slate-50 border border-slate-100">
-            ${arrowMarker}
-            <!-- Seat & Back -->
-            <path d="M40 50 L60 95 L95 95" stroke="#CBD5E1" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-            <!-- Body -->
-            ${commonHead(58, 38)}
-            <path d="M62 48 L75 82" stroke="#0F172A" stroke-width="8" stroke-linecap="round"/>
-            <!-- Target Thigh Highlight -->
-            <ellipse cx="106" cy="70" rx="22" ry="11" fill="#10B981" fill-opacity="0.35" transform="rotate(-15 106 70)"/>
-            <!-- Legs pushing -->
-            <path d="M75 82 L120 62 L162 45" stroke="#0F172A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-            <!-- Footplate -->
-            <line x1="158" y1="20" x2="178" y2="75" stroke="#64748B" stroke-width="6" stroke-linecap="round"/>
-            <!-- Push Arrow -->
-            <path d="M182 48 L212 36" stroke="#0EA5E9" stroke-width="3" stroke-linecap="round" marker-end="url(#arr-${id})"/>
-            <text x="165" y="96" font-size="11" font-weight="bold" fill="#0284C7">かかとで押す</text>
-          </svg>`;
-
-        case 'leg_extension':
-          return `<svg viewBox="0 0 240 130" class="w-full h-32 rounded-xl bg-slate-50 border border-slate-100">
-            ${arrowMarker}
-            <!-- Chair -->
-            <path d="M65 40 L65 85 L110 85" stroke="#CBD5E1" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-            ${commonHead(82, 32)}
-            <path d="M82 42 L82 78 L118 78" stroke="#0F172A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-            <!-- Target Front Thigh -->
-            <rect x="88" y="65" width="32" height="10" rx="5" fill="#10B981" fill-opacity="0.55"/>
-            <!-- Lower leg extended -->
-            <path d="M118 78 L168 68" stroke="#0F172A" stroke-width="7" stroke-linecap="round"/>
-            <circle cx="164" cy="75" r="5" fill="#0284C7"/>
-            <!-- Curved Arrow up -->
-            <path d="M148 100 Q168 95 178 78" stroke="#0EA5E9" stroke-width="3" fill="none" stroke-linecap="round" marker-end="url(#arr-${id})"/>
-            <text x="118" y="45" font-size="11" font-weight="bold" fill="#0284C7">前もも意識</text>
-          </svg>`;
-
-        case 'lat_pulldown':
-          return `<svg viewBox="0 0 240 130" class="w-full h-32 rounded-xl bg-slate-50 border border-slate-100">
-            ${arrowMarker}
-            <!-- Cable & Bar -->
-            <line x1="120" y1="6" x2="120" y2="26" stroke="#94A3B8" stroke-width="2.5"/>
-            <line x1="75" y1="26" x2="165" y2="26" stroke="#0284C7" stroke-width="5" stroke-linecap="round"/>
-            <!-- Body back highlight -->
-            <ellipse cx="120" cy="72" rx="18" ry="20" fill="#10B981" fill-opacity="0.3"/>
-            ${commonHead(120, 48)}
-            <path d="M120 58 L120 96" stroke="#0F172A" stroke-width="10" stroke-linecap="round"/>
-            <!-- Arms holding bar -->
-            <path d="M112 62 L85 45 L82 28" stroke="#0F172A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-            <path d="M128 62 L155 45 L158 28" stroke="#0F172A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-            <!-- Seat -->
-            <rect x="100" y="98" width="40" height="8" rx="4" fill="#CBD5E1"/>
-            <!-- Pull down arrows -->
-            <path d="M62 28 L62 56" stroke="#0EA5E9" stroke-width="3" stroke-linecap="round" marker-end="url(#arr-${id})"/>
-            <path d="M178 28 L178 56" stroke="#0EA5E9" stroke-width="3" stroke-linecap="round" marker-end="url(#arr-${id})"/>
-            <text x="88" y="121" font-size="11" font-weight="bold" fill="#0284C7">鎖骨へ引き下げる</text>
-          </svg>`;
-
-        case 'seated_row':
-          return `<svg viewBox="0 0 240 130" class="w-full h-32 rounded-xl bg-slate-50 border border-slate-100">
-            ${arrowMarker}
-            <!-- Bench -->
-            <rect x="45" y="92" width="110" height="10" rx="5" fill="#CBD5E1"/>
-            <!-- Pulley/Cable -->
-            <line x1="190" y1="68" x2="122" y2="68" stroke="#94A3B8" stroke-width="2.5"/>
-            <circle cx="195" cy="68" r="7" fill="#64748B"/>
-            <!-- Body -->
-            ${commonHead(82, 36)}
-            <path d="M82 46 L82 88 L155 88" stroke="#0F172A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-            <!-- Back Muscle Highlight -->
-            <ellipse cx="76" cy="64" rx="10" ry="18" fill="#10B981" fill-opacity="0.45"/>
-            <!-- Arm pulling back -->
-            <path d="M82 54 L68 72 L120 68" stroke="#0F172A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-            <!-- Arrow pulling back -->
-            <path d="M138 52 L106 52" stroke="#0EA5E9" stroke-width="3" stroke-linecap="round" marker-end="url(#arr-${id})"/>
-            <text x="108" y="42" font-size="11" font-weight="bold" fill="#0284C7">肘を後ろへ引く</text>
-          </svg>`;
-
-        case 'abdominal_crunch':
-          return `<svg viewBox="0 0 240 130" class="w-full h-32 rounded-xl bg-slate-50 border border-slate-100">
-            ${arrowMarker}
-            <!-- Seat -->
-            <path d="M68 42 L68 88 L112 88" stroke="#CBD5E1" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-            <!-- Curled Body -->
-            ${commonHead(102, 38)}
-            <path d="M98 48 Q80 65 92 84 L125 84 L130 112" stroke="#0F172A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-            <!-- Abs highlight -->
-            <ellipse cx="102" cy="70" rx="12" ry="15" fill="#10B981" fill-opacity="0.4"/>
-            <!-- Curl arrow -->
-            <path d="M118 35 Q138 48 130 70" stroke="#0EA5E9" stroke-width="3" fill="none" stroke-linecap="round" marker-end="url(#arr-${id})"/>
-            <text x="135" y="45" font-size="11" font-weight="bold" fill="#0284C7">息を吐きながら</text>
-            <text x="135" y="60" font-size="11" font-weight="bold" fill="#0284C7">丸める</text>
-          </svg>`;
-
-        case 'plank':
-          return `<svg viewBox="0 0 240 130" class="w-full h-32 rounded-xl bg-slate-50 border border-slate-100">
-            ${arrowMarker}
-            <!-- Ground -->
-            <line x1="20" y1="98" x2="220" y2="98" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
-            <!-- Straight body -->
-            ${commonHead(52, 56)}
-            <path d="M65 62 L185 84 L192 96" stroke="#0F172A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-            <!-- Elbow support -->
-            <path d="M72 64 L72 94 L92 94" stroke="#0F172A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-            <!-- Core highlight -->
-            <ellipse cx="122" cy="73" rx="22" ry="10" fill="#10B981" fill-opacity="0.45" transform="rotate(10 122 73)"/>
-            <!-- Straight line indicator -->
-            <line x1="55" y1="42" x2="185" y2="66" stroke="#0EA5E9" stroke-width="2" stroke-dasharray="5,4"/>
-            <text x="95" y="42" font-size="11" font-weight="bold" fill="#0284C7">頭からかかとまで一直線</text>
-          </svg>`;
-
-        case 'incline_walk':
-          return `<svg viewBox="0 0 240 130" class="w-full h-32 rounded-xl bg-slate-50 border border-slate-100">
-            ${arrowMarker}
-            <!-- Inclined Treadmill -->
-            <line x1="35" y1="102" x2="195" y2="62" stroke="#64748B" stroke-width="7" stroke-linecap="round"/>
-            <!-- Walking Person -->
-            ${commonHead(105, 24)}
-            <path d="M105 34 L100 62" stroke="#0F172A" stroke-width="7" stroke-linecap="round"/>
-            <!-- Legs walking -->
-            <path d="M100 62 L125 78" stroke="#0F172A" stroke-width="6" stroke-linecap="round"/>
-            <path d="M100 62 L78 88" stroke="#0F172A" stroke-width="6" stroke-linecap="round"/>
-            <!-- Arms swinging -->
-            <path d="M104 38 L124 50" stroke="#0F172A" stroke-width="5" stroke-linecap="round"/>
-            <path d="M104 38 L86 52" stroke="#0F172A" stroke-width="5" stroke-linecap="round"/>
-            <!-- Arrow up slope -->
-            <path d="M148 54 L182 44" stroke="#0EA5E9" stroke-width="3" stroke-linecap="round" marker-end="url(#arr-${id})"/>
-            <text x="148" y="34" font-size="11" font-weight="bold" fill="#0284C7">勾配 5〜8%</text>
-            <text x="48" y="120" font-size="11" font-weight="bold" fill="#10B981">背筋を伸ばして腕をふる</text>
-          </svg>`;
-
-        case 'aero_bike':
-          return `<svg viewBox="0 0 240 130" class="w-full h-32 rounded-xl bg-slate-50 border border-slate-100">
-            ${arrowMarker}
-            <!-- Bike Frame -->
-            <circle cx="115" cy="92" r="22" fill="none" stroke="#10B981" stroke-width="4"/>
-            <line x1="88" y1="62" x2="115" y2="92" stroke="#64748B" stroke-width="5" stroke-linecap="round"/>
-            <line x1="158" y1="52" x2="115" y2="92" stroke="#64748B" stroke-width="5" stroke-linecap="round"/>
-            <!-- Rider -->
-            ${commonHead(105, 22)}
-            <path d="M102 32 L92 58 L112 72 L115 92" stroke="#0F172A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-            <path d="M102 36 L152 48" stroke="#0F172A" stroke-width="5" stroke-linecap="round"/>
-            <!-- Circular pedaling arrow -->
-            <path d="M144 82 A 30 30 0 0 1 134 108" stroke="#0EA5E9" stroke-width="3" fill="none" stroke-linecap="round" marker-end="url(#arr-${id})"/>
-            <text x="155" y="96" font-size="11" font-weight="bold" fill="#0284C7">リズムよく</text>
-            <text x="155" y="110" font-size="11" font-weight="bold" fill="#0284C7">こごう！</text>
-          </svg>`;
-
-        default:
-          return '';
-      }
+    function renderAreas() {
+      const grid = document.getElementById('area-grid');
+      grid.innerHTML = '';
+      AREAS.forEach(a => {
+        const active = state.selectedAreas.includes(a.id);
+        const card = document.createElement('div');
+        card.className = 'area-card' + (active ? ' selected' : '');
+        card.innerHTML = `
+          <div class="area-check">${active ? '✓' : ''}</div>
+          <div>
+            <div class="area-title">${a.title}</div>
+            <div class="area-effect">効能：${a.effect}</div>
+            <div class="area-machines">マシン：${a.machinesText}（目安約${a.minutes}分）</div>
+          </div>`;
+        card.onclick = () => {
+          if (state.selectedAreas.includes(a.id)) {
+            state.selectedAreas = state.selectedAreas.filter(x => x !== a.id);
+          } else {
+            state.selectedAreas.push(a.id);
+          }
+          save();
+          renderAreas();
+        };
+        grid.appendChild(card);
+      });
+      document.getElementById('build-btn').disabled = state.selectedAreas.length === 0;
     }
 
-    // ==========================================
-    // 2. STATE MANAGEMENT & LOCALSTORAGE
-    // ==========================================
-    const STORAGE_KEY = 'maritantan_make_data_v1';
+    function calcSets(ex) {
+      if (ex.baseSets === 1) return 1;
+      if (state.easyMode) return 1 + (ex.baseSets >= 3 ? 1 : 0);
+      const multiFactor = state.selectedAreas.length >= 3 ? -1 : 0;
+      return Math.max(2, ex.baseSets + multiFactor);
+    }
 
-    let appState = {
-      selectedAreas: ['hip', 'cardio'], // Default nice suggestion
-      currentMenu: [], // Generated workout items
-      currentMenuAreas: [],
-      doneExercises: {}, // { exerciseId: boolean }
-      exerciseNotes: {}, // { exerciseId: { weight: '', note: '' } }
-      logs: [], // [ { date: '2027-01-01', areas: ['お尻', '有酸素'] } ]
-      calendarYear: new Date().getFullYear(),
-      calendarMonth: new Date().getMonth() // 0-indexed
+    function buildPlan() {
+      const chosen = EXERCISES.filter(e => state.selectedAreas.includes(e.area));
+      state.plan = chosen.map(e => ({ ...e, sets: calcSets(e) }));
+      save();
+      renderToday();
+      document.querySelector('[data-tab="today"]').click();
+    }
+
+    window.toggleEasyMode = () => {
+      state.easyMode = !state.easyMode;
+      if (state.plan.length) {
+        state.plan = state.plan.map(e => ({ ...e, sets: calcSets(e) }));
+      }
+      save();
+      renderToday();
     };
 
-    function loadState() {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          appState = { ...appState, ...parsed };
-        }
-      } catch (e) {
-        console.warn('localStorage load failed', e);
-      }
-    }
+    window.switchToCardioOnly = () => {
+      state.selectedAreas = ['cardio_walk'];
+      state.easyMode = true;
+      buildPlan();
+    };
 
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({
-          selectedAreas: appState.selectedAreas,
-          currentMenu: appState.currentMenu,
-          currentMenuAreas: appState.currentMenuAreas,
-          doneExercises: appState.doneExercises,
-          exerciseNotes: appState.exerciseNotes,
-          logs: appState.logs
-        }));
-      } catch (e) {
-        console.warn('localStorage save failed', e);
-      }
-    }
+    window.moveEx = (idx, dir) => {
+      const target = idx + dir;
+      if (target < 0 || target >= state.plan.length) return;
+      const tmp = state.plan[idx];
+      state.plan[idx] = state.plan[target];
+      state.plan[target] = tmp;
+      save();
+      renderToday();
+    };
 
-    // ==========================================
-    // 3. TAB NAVIGATION
-    // ==========================================
-    let activeTab = 'create';
+    function renderToday() {
+      const easyBtn = document.getElementById('easy-toggle');
+      easyBtn.classList.toggle('active', state.easyMode);
+      easyBtn.textContent = state.easyMode ? '軽めモード ON（通常に戻す）' : '今日ちょっとしんどい（軽め）';
 
-    function switchTab(tab) {
-      activeTab = tab;
-      ['create', 'workout', 'history'].forEach(t => {
-        const view = document.getElementById(`view-${t}`);
-        const nav = document.getElementById(`nav-${t}`);
-        if (t === tab) {
-          view.classList.remove('hidden');
-          nav.classList.remove('text-slate-400', 'font-medium');
-          nav.classList.add('text-teal-600', 'font-bold');
-        } else {
-          view.classList.add('hidden');
-          nav.classList.add('text-slate-400', 'font-medium');
-          nav.classList.remove('text-teal-600', 'font-bold');
-        }
-      });
-
-      // Show timer bar only in workout tab when menu exists
-      const timerBar = document.getElementById('timer-bar');
-      if (tab === 'workout' && appState.currentMenu.length > 0) {
-        timerBar.classList.remove('hidden');
-      } else {
-        timerBar.classList.add('hidden');
-      }
-
-      if (tab === 'workout') renderWorkoutView();
-      if (tab === 'history') renderHistoryView();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    // ==========================================
-    // 4. VIEW 1: TARGET AREA SELECTION
-    // ==========================================
-    function renderAreaCards() {
-      const container = document.getElementById('area-cards-container');
-      container.innerHTML = TARGET_AREAS.map(area => {
-        const isSelected = appState.selectedAreas.includes(area.id);
-        return `
-          <button onclick="toggleArea('${area.id}')" class="w-full text-left p-4 rounded-2xl border-2 transition-all duration-200 active:scale-[0.98] flex items-center gap-3.5 shadow-sm ${
-            isSelected
-              ? 'bg-emerald-50/70 border-teal-500 shadow-teal-500/10'
-              : 'bg-white border-slate-100 hover:border-emerald-200'
-          }">
-            <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shrink-0 transition ${
-              isSelected ? 'bg-gradient-to-br ' + area.colorClass + ' shadow-md' : 'bg-slate-50'
-            }">
-              ${area.emoji}
-            </div>
-            <div class="flex-1 min-w-0">
-              <div class="flex items-center justify-between gap-2">
-                <h3 class="text-base font-bold ${isSelected ? 'text-teal-900' : 'text-slate-800'}">${area.name}</h3>
-                <div class="w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 transition ${
-                  isSelected ? 'brand-gradient border-transparent' : 'border-slate-300 bg-white'
-                }">
-                  ${isSelected ? '<svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
-                </div>
-              </div>
-              <div class="mt-1.5 inline-flex items-center px-2 py-0.5 rounded-lg text-[11px] font-bold ${
-                isSelected ? 'bg-teal-100/80 text-teal-800' : 'bg-sky-50 text-sky-700'
-              }">
-                ${area.benefit}
-              </div>
-            </div>
-          </button>
-        `;
-      }).join('');
-
-      // Update CTA button
-      const count = appState.selectedAreas.length;
-      const btn = document.getElementById('btn-generate-menu');
-      const pill = document.getElementById('selected-count-pill');
-      pill.textContent = `${count}部位選択中`;
-      btn.disabled = count === 0;
-    }
-
-    function toggleArea(areaId) {
-      const idx = appState.selectedAreas.indexOf(areaId);
-      if (idx > -1) {
-        appState.selectedAreas.splice(idx, 1);
-      } else {
-        appState.selectedAreas.push(areaId);
-      }
-      saveState();
-      renderAreaCards();
-    }
-
-    function generateMenuAndSwitch() {
-      if (appState.selectedAreas.length === 0) return;
-
-      const selectedObjects = TARGET_AREAS.filter(a => appState.selectedAreas.includes(a.id));
-      const areaCount = selectedObjects.length;
-
-      // Smart adjustment: 3+ areas slightly reduces sets to keep workout ~40-60 mins
-      const generated = [];
-      selectedObjects.forEach(area => {
-        area.exercises.forEach(ex => {
-          let adjustedSets = ex.defaultSets;
-          if (ex.type === 'strength' && areaCount >= 3 && adjustedSets >= 3) {
-            adjustedSets = 2;
-          }
-          generated.push({
-            ...ex,
-            areaName: area.name,
-            areaEmoji: area.emoji,
-            sets: adjustedSets
-          });
-        });
-      });
-
-      appState.currentMenu = generated;
-      appState.currentMenuAreas = selectedObjects.map(a => a.name.split('（')[0]);
-      appState.doneExercises = {};
-      saveState();
-
-      document.getElementById('nav-workout-dot').classList.remove('hidden');
-      switchTab('workout');
-    }
-
-    // ==========================================
-    // 5. VIEW 2: TODAY'S WORKOUT & HOW-TO
-    // ==========================================
-    function renderWorkoutView() {
-      const emptyEl = document.getElementById('workout-empty');
-      const activeEl = document.getElementById('workout-active-container');
-      const timerBar = document.getElementById('timer-bar');
-
-      if (!appState.currentMenu || appState.currentMenu.length === 0) {
-        emptyEl.classList.remove('hidden');
-        activeEl.classList.add('hidden');
-        timerBar.classList.add('hidden');
+      const list = document.getElementById('today-list');
+      const bar = document.getElementById('summary-bar');
+      const btn = document.getElementById('complete-btn');
+      if (!state.plan.length) {
+        bar.innerHTML = '<span>まずは「1. 部位を選ぶ」から作成してください</span>';
+        list.innerHTML = '';
+        btn.style.display = 'none';
         return;
       }
+      const totalMin = state.plan.reduce((s, x) => s + (state.easyMode && x.baseSets > 1 ? Math.round(x.minEst * 0.7) : x.minEst), 0);
+      bar.innerHTML = `<span>全${state.plan.length}種目（${state.easyMode ? '軽め調整' : '自動調整済み'}）</span><span>目安 約${totalMin}分</span>`;
+      btn.style.display = 'block';
+      list.innerHTML = '';
 
-      emptyEl.classList.add('hidden');
-      activeEl.classList.remove('hidden');
-      timerBar.classList.remove('hidden');
+      state.plan.forEach((ex, idx) => {
+        const rec = state.records[ex.id] || { weight: '', memo: '', doneSets: [] };
+        const prev = state.lastRecords[ex.id];
+        const prevHtml = prev && (prev.weight || prev.memo) ? `
+          <div class="prev-box">
+            <span>前回：${prev.weight || '-'} / ${prev.memo || '-'}</span>
+            <button class="copy-prev-btn" onclick="copyPrev('${ex.id}')">前回をコピー</button>
+          </div>` : '';
 
-      // Summary header
-      document.getElementById('workout-summary-title').textContent = appState.currentMenuAreas.join('・');
-      const hasAdjustment = appState.currentMenuAreas.length >= 3;
-      const estimatedMins = Math.min(60, Math.max(25, appState.currentMenu.length * 8 + (hasAdjustment ? 0 : 5)));
-      document.getElementById('workout-summary-note').textContent = hasAdjustment
-        ? `目安：約${estimatedMins}分（無理なく終わるようセット数を調整済✨）`
-        : `目安：約${estimatedMins}分`;
+        const chips = Array.from({ length: ex.sets }, (_, i) => {
+          const done = (rec.doneSets || []).includes(i);
+          return `<button class="set-chip ${done ? 'done' : ''}" onclick="toggleSet('${ex.id}', ${i})">${i + 1}セット目 ${done ? '✓' : ''}</button>`;
+        }).join('');
 
-      updateProgressCount();
-
-      const container = document.getElementById('exercise-list-container');
-      container.innerHTML = appState.currentMenu.map(ex => {
-        const isDone = !!appState.doneExercises[ex.id];
-        const noteObj = appState.exerciseNotes[ex.id] || { weight: '', note: '' };
-        const setsLabel = ex.type === 'cardio' ? ex.reps : `${ex.reps} × ${ex.sets}セット`;
-
-        return `
-          <article class="bg-white rounded-2xl border transition-all overflow-hidden shadow-sm ${
-            isDone ? 'border-emerald-300 bg-emerald-50/20' : 'border-slate-100'
-          }">
-            <!-- Top Row: Checkbox + Info -->
-            <div class="p-4 flex items-start gap-3">
-              <div class="pt-0.5">
-                <input type="checkbox" id="chk-${ex.id}" class="sr-only check-bounce" ${isDone ? 'checked' : ''} onchange="toggleDone('${ex.id}')">
-                <label for="chk-${ex.id}" class="cursor-pointer block">
-                  <div class="check-circle w-7 h-7 rounded-full border-2 border-slate-300 flex items-center justify-center transition-all bg-white">
-                    <svg class="check-icon w-4 h-4 text-white opacity-0 transform scale-50 transition-all" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
-                    </svg>
-                  </div>
-                </label>
-              </div>
-              <div class="flex-1 min-w-0">
-                <div class="flex items-center gap-1.5 mb-0.5">
-                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">${ex.areaEmoji} ${ex.areaName.split('（')[0]}</span>
-                  <span class="text-[11px] font-bold text-teal-600">${setsLabel}</span>
-                </div>
-                <h3 class="text-[15px] font-bold leading-snug ${isDone ? 'line-through text-slate-400' : 'text-slate-800'}">${ex.name}</h3>
-              </div>
+        const card = document.createElement('div');
+        card.className = 'ex-card';
+        card.innerHTML = `
+          <div class="ex-head">
+            <div>
+              <span class="ex-area">${ex.areaLabel}</span>
+              <div class="ex-name">${idx + 1}. ${ex.name}</div>
+              <div class="ex-spec">${ex.defaultReps} × ${ex.sets}セット</div>
             </div>
-
-            <!-- Weight & Machine Note Inputs (persisted) -->
-            <div class="px-4 pb-3 grid grid-cols-12 gap-2">
-              ${ex.type === 'strength' ? `
-                <div class="col-span-4">
-                  <label class="block text-[10px] font-bold text-slate-400 mb-0.5">重さ (kg)</label>
-                  <input type="number" inputmode="decimal" step="0.5" placeholder="例: 20" value="${escapeHtml(noteObj.weight)}"
-                    onchange="updateExerciseNote('${ex.id}', 'weight', this.value)"
-                    class="w-full px-2.5 py-2 text-sm rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:border-teal-500 focus:bg-white transition">
-                </div>
-                <div class="col-span-8">
-                  <label class="block text-[10px] font-bold text-slate-400 mb-0.5">マシン設定メモ</label>
-                  <input type="text" placeholder="例: イス高さ4・ピン上から3" value="${escapeHtml(noteObj.note)}"
-                    onchange="updateExerciseNote('${ex.id}', 'note', this.value)"
-                    class="w-full px-2.5 py-2 text-sm rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:border-teal-500 focus:bg-white transition">
-                </div>
-              ` : `
-                <div class="col-span-12">
-                  <label class="block text-[10px] font-bold text-slate-400 mb-0.5">設定メモ（速度・勾配・時間など）</label>
-                  <input type="text" placeholder="例: 勾配6%、速度4.8km/hで25分" value="${escapeHtml(noteObj.note)}"
-                    onchange="updateExerciseNote('${ex.id}', 'note', this.value)"
-                    class="w-full px-2.5 py-2 text-sm rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:border-teal-500 focus:bg-white transition">
-                </div>
-              `}
+            <div class="move-btns">
+              <button class="move-btn" ${idx === 0 ? 'disabled' : ''} onclick="moveEx(${idx}, -1)" title="上へ">↑</button>
+              <button class="move-btn" ${idx === state.plan.length - 1 ? 'disabled' : ''} onclick="moveEx(${idx}, 1)" title="下へ">↓</button>
             </div>
-
-            <!-- How-to Accordion Toggle Button -->
-            <button onclick="toggleHowTo('${ex.id}')" class="w-full px-4 py-2.5 bg-sky-50/60 hover:bg-sky-50 border-t border-sky-100/80 flex items-center justify-between text-xs font-bold text-sky-700 transition">
-              <span class="flex items-center gap-1.5">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                </svg>
-                やり方（イラスト＆手順）を見る
-              </span>
-              <svg id="chevron-${ex.id}" class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </button>
-
-            <!-- How-to Accordion Content -->
-            <div id="howto-${ex.id}" class="accordion-content max-h-0 opacity-0 bg-white">
-              <div class="p-4 pt-3 space-y-3 border-t border-slate-100">
-                <!-- SVG Diagram -->
-                ${ex.svg}
-                <!-- Step-by-step instructions -->
-                <ul class="space-y-2">
-                  ${ex.steps.map((step, i) => `
-                    <li class="flex items-start gap-2 text-xs text-slate-600 leading-relaxed">
-                      <span class="w-4 h-4 rounded-full bg-teal-100 text-teal-700 font-bold text-[10px] flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
-                      <span>${step}</span>
-                    </li>
-                  `).join('')}
-                </ul>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join('');
-    }
-
-    function toggleDone(exId) {
-      appState.doneExercises[exId] = !appState.doneExercises[exId];
-      saveState();
-      renderWorkoutView();
-    }
-
-    function updateProgressCount() {
-      const total = appState.currentMenu.length;
-      const done = appState.currentMenu.filter(ex => appState.doneExercises[ex.id]).length;
-      document.getElementById('done-count').textContent = done;
-      document.getElementById('total-count').textContent = total;
-    }
-
-    function updateExerciseNote(exId, field, value) {
-      if (!appState.exerciseNotes[exId]) {
-        appState.exerciseNotes[exId] = { weight: '', note: '' };
-      }
-      appState.exerciseNotes[exId][field] = value;
-      saveState();
-    }
-
-    function toggleHowTo(exId) {
-      const content = document.getElementById(`howto-${exId}`);
-      const chevron = document.getElementById(`chevron-${exId}`);
-      const isOpen = content.style.maxHeight && content.style.maxHeight !== '0px';
-
-      if (isOpen) {
-        content.style.maxHeight = '0px';
-        content.classList.add('opacity-0');
-        chevron.classList.remove('rotate-180');
-      } else {
-        content.style.maxHeight = content.scrollHeight + 40 + 'px';
-        content.classList.remove('opacity-0');
-        chevron.classList.add('rotate-180');
-      }
-    }
-
-    function completeTodayWorkout() {
-      const today = getTodayString();
-      const areas = [...appState.currentMenuAreas];
-
-      // Save to logs (avoid exact duplicate on same day unless updated)
-      const existingIdx = appState.logs.findIndex(l => l.date === today);
-      if (existingIdx > -1) {
-        appState.logs[existingIdx].areas = areas;
-      } else {
-        appState.logs.unshift({ date: today, areas });
-      }
-      saveState();
-      updateHeaderMonthCount();
-      launchConfetti();
-
-      const msgs = [
-        '今日もジムに行ってえらいっ！お肌もボディもどんどんキレイになるね✨',
-        'おつかれさま！自分のペースで続けられていて最高だよ💎',
-        'バッチリ完了！しっかり水分と栄養をとってゆっくり休んでね🌿'
-      ];
-      const randomMsg = msgs[Math.floor(Math.random() * msgs.length)];
-      showModal('🎉', 'おつかれさま！', randomMsg);
-    }
-
-    // ==========================================
-    // 6. VIEW 3: HISTORY & CALENDAR
-    // ==========================================
-    function renderHistoryView() {
-      const year = appState.calendarYear;
-      const month = appState.calendarMonth;
-
-      document.getElementById('calendar-month-label').textContent = `${year}年${month + 1}月`;
-
-      // Count visits in current displayed month
-      const monthPrefix = `${year}-${String(month + 1).padStart(2, '0')}`;
-      const visitsThisMonth = appState.logs.filter(l => l.date.startsWith(monthPrefix)).length;
-      document.getElementById('stats-month-count').textContent = visitsThisMonth;
-
-      // Encouraging message based on visits
-      const msgEl = document.getElementById('encouraging-msg');
-      if (visitsThisMonth === 0) {
-        msgEl.textContent = 'まずは今月1回目！行くだけでも100点満点だよ✨';
-      } else if (visitsThisMonth < 4) {
-        msgEl.textContent = `今月${visitsThisMonth}回目！とってもいいスタートだね🌿`;
-      } else if (visitsThisMonth < 8) {
-        msgEl.textContent = `すごい！もう${visitsThisMonth}回も頑張ってるよ💎`;
-      } else {
-        msgEl.textContent = `${visitsThisMonth}回達成！美意識がキラキラ輝いてるね✨`;
-      }
-
-      // Build Calendar Grid
-      const firstDay = new Date(year, month, 1).getDay();
-      const daysInMonth = new Date(year, month + 1, 0).getDate();
-      const todayStr = getTodayString();
-      const loggedDates = new Set(appState.logs.map(l => l.date));
-
-      let html = '';
-      for (let i = 0; i < firstDay; i++) {
-        html += `<div class="h-10"></div>`;
-      }
-      for (let d = 1; d <= daysInMonth; d++) {
-        const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-        const isLogged = loggedDates.has(dateStr);
-        const isToday = dateStr === todayStr;
-
-        html += `
-          <div class="h-10 flex flex-col items-center justify-center rounded-xl relative ${
-            isToday ? 'bg-sky-50 ring-1 ring-sky-300 font-bold text-sky-700' : 'text-slate-700'
-          }">
-            <span class="text-xs z-10 ${isLogged ? 'font-bold text-teal-800' : ''}">${d}</span>
-            ${isLogged ? `<span class="w-5 h-1.5 rounded-full brand-gradient mt-0.5"></span>` : `<span class="w-5 h-1.5 mt-0.5"></span>`}
           </div>
-        `;
-      }
-      document.getElementById('calendar-grid').innerHTML = html;
-
-      // Render Recent Logs
-      const logsContainer = document.getElementById('recent-logs-container');
-      if (appState.logs.length === 0) {
-        logsContainer.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">まだきろくがないよ。今日のトレーニングを完了してみよう！</p>`;
-      } else {
-        logsContainer.innerHTML = appState.logs.slice(0, 10).map(log => `
-          <div class="flex items-center justify-between p-3 rounded-2xl bg-slate-50 border border-slate-100">
-            <div class="flex items-center gap-2.5">
-              <div class="w-8 h-8 rounded-xl brand-gradient flex items-center justify-center text-white text-xs font-bold shadow-sm">
-                ✓
+          <div class="subtabs">
+            <button class="subtab active" onclick="switchSub(this, 'rec-${ex.id}')">記録・メモ</button>
+            <button class="subtab" onclick="switchSub(this, 'guide-${ex.id}')">やり方（絵）</button>
+          </div>
+          <div id="rec-${ex.id}" class="subpanel active">
+            ${prevHtml}
+            <div class="inputs-row">
+              <div>
+                <label>重量 / 速度・傾斜メモ</label>
+                <input type="text" value="${rec.weight || ''}" placeholder="例：20kg / 傾斜4・速度5" onchange="updateRec('${ex.id}','weight',this.value)" />
               </div>
               <div>
-                <div class="text-xs font-bold text-slate-700">${formatDateJa(log.date)}</div>
-                <div class="text-[11px] text-slate-500 mt-0.5">${log.areas.join('・')}</div>
+                <label>シート・ピン位置</label>
+                <input type="text" value="${rec.memo || ''}" placeholder="例：イス3・上から2番" onchange="updateRec('${ex.id}','memo',this.value)" />
               </div>
             </div>
+            <div class="set-checks">${chips}</div>
           </div>
-        `).join('');
-      }
+          <div id="guide-${ex.id}" class="subpanel">
+            <div class="guide-box">
+              ${ex.svg}
+              <ul class="guide-tips">${ex.tips.map(t => `<li>${t}</li>`).join('')}</ul>
+            </div>
+          </div>`;
+        list.appendChild(card);
+      });
     }
 
-    function changeCalendarMonth(delta) {
-      appState.calendarMonth += delta;
-      if (appState.calendarMonth < 0) {
-        appState.calendarMonth = 11;
-        appState.calendarYear -= 1;
-      } else if (appState.calendarMonth > 11) {
-        appState.calendarMonth = 0;
-        appState.calendarYear += 1;
-      }
-      renderHistoryView();
-    }
+    window.copyPrev = (id) => {
+      const prev = state.lastRecords[id];
+      if (!prev) return;
+      state.records[id] = state.records[id] || { weight: '', memo: '', doneSets: [] };
+      state.records[id].weight = prev.weight || '';
+      state.records[id].memo = prev.memo || '';
+      save();
+      renderToday();
+    };
 
-    function updateHeaderMonthCount() {
-      const now = new Date();
-      const prefix = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
-      const count = appState.logs.filter(l => l.date.startsWith(prefix)).length;
-      document.getElementById('header-month-count').textContent = count;
-    }
+    window.switchSub = (el, id) => {
+      const parent = el.closest('.ex-card');
+      parent.querySelectorAll('.subtab').forEach(b => b.classList.remove('active'));
+      parent.querySelectorAll('.subpanel').forEach(p => p.classList.remove('active'));
+      el.classList.add('active');
+      document.getElementById(id).classList.add('active');
+    };
 
-    // ==========================================
-    // 7. REST INTERVAL TIMER
-    // ==========================================
-    let timerInterval = null;
-    let timerRemaining = 0;
-    let timerTotal = 0;
+    window.updateRec = (id, key, val) => {
+      state.records[id] = state.records[id] || { weight: '', memo: '', doneSets: [] };
+      state.records[id][key] = val;
+      state.lastRecords[id] = {
+        weight: state.records[id].weight || '',
+        memo: state.records[id].memo || ''
+      };
+      save();
+    };
 
-    function startTimer(seconds) {
-      clearInterval(timerInterval);
-      timerTotal = seconds;
-      timerRemaining = seconds;
-      updateTimerDisplay();
+    window.toggleSet = (id, setIdx) => {
+      state.records[id] = state.records[id] || { weight: '', memo: '', doneSets: [] };
+      const arr = state.records[id].doneSets;
+      const pos = arr.indexOf(setIdx);
+      if (pos >= 0) arr.splice(pos, 1); else arr.push(setIdx);
+      save();
+      renderToday();
+      setTimer(60);
+    };
 
-      timerInterval = setInterval(() => {
-        timerRemaining--;
-        updateTimerDisplay();
-        if (timerRemaining <= 0) {
-          clearInterval(timerInterval);
-          // Vibrate on Android if supported
-          if (navigator.vibrate) {
-            navigator.vibrate([200, 100, 200]);
-          }
-          document.getElementById('timer-display').textContent = 'START!';
-        }
-      }, 1000);
-    }
-
-    function resetTimer() {
-      clearInterval(timerInterval);
-      timerRemaining = 0;
-      timerTotal = 0;
-      document.getElementById('timer-display').textContent = '00:00';
-      document.getElementById('timer-progress').style.width = '0%';
-    }
-
-    function updateTimerDisplay() {
-      const m = Math.floor(timerRemaining / 60);
-      const s = timerRemaining % 60;
-      document.getElementById('timer-display').textContent =
-        `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-      const pct = timerTotal > 0 ? ((timerTotal - timerRemaining) / timerTotal) * 100 : 0;
-      document.getElementById('timer-progress').style.width = `${pct}%`;
-    }
-
-    // ==========================================
-    // 8. MODAL, CONFETTI & HELPERS
-    // ==========================================
-    function showModal(emoji, title, message) {
-      document.getElementById('modal-emoji').textContent = emoji;
-      document.getElementById('modal-title').textContent = title;
-      document.getElementById('modal-message').textContent = message;
-      document.getElementById('modal-overlay').classList.remove('hidden');
-    }
-
-    function closeModal() {
-      document.getElementById('modal-overlay').classList.add('hidden');
-    }
-
-    function launchConfetti() {
-      const canvas = document.getElementById('confetti-canvas');
-      const ctx = canvas.getContext('2d');
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-
-      const colors = ['#10B981', '#0EA5E9', '#34D399', '#38BDF8', '#FDE047', '#FFFFFF'];
-      const particles = Array.from({ length: 90 }, () => ({
-        x: Math.random() * canvas.width,
-        y: -20 - Math.random() * 100,
-        size: 6 + Math.random() * 6,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        vx: (Math.random() - 0.5) * 4,
-        vy: 3 + Math.random() * 5,
-        rot: Math.random() * 360,
-        vRot: (Math.random() - 0.5) * 10
-      }));
-
-      let frames = 0;
-      function draw() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        particles.forEach(p => {
-          p.x += p.vx;
-          p.y += p.vy;
-          p.rot += p.vRot;
-          ctx.save();
-          ctx.translate(p.x, p.y);
-          ctx.rotate((p.rot * Math.PI) / 180);
-          ctx.fillStyle = p.color;
-          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
-          ctx.restore();
-        });
-        frames++;
-        if (frames < 140) {
-          requestAnimationFrame(draw);
-        } else {
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
-        }
-      }
-      requestAnimationFrame(draw);
-    }
-
-    function getTodayString() {
+    function todayKey() {
       const d = new Date();
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
-    function formatDateJa(dateStr) {
-      const [y, m, d] = dateStr.split('-');
-      return `${y}年${Number(m)}月${Number(d)}日`;
-    }
-
-    function escapeHtml(str) {
-      if (!str) return '';
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/"/g, '&quot;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;');
-    }
-
-    // ==========================================
-    // 9. INIT
-    // ==========================================
-    window.addEventListener('DOMContentLoaded', () => {
-      loadState();
-      renderAreaCards();
-      updateHeaderMonthCount();
-      if (appState.currentMenu && appState.currentMenu.length > 0) {
-        document.getElementById('nav-workout-dot').classList.remove('hidden');
-      }
+    let selectedMood = '💎';
+    document.querySelectorAll('#mood-row .mood-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#mood-row .mood-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        selectedMood = btn.dataset.mood;
+      });
     });
+
+    document.getElementById('complete-btn').onclick = () => {
+      const key = todayKey();
+      const existing = state.dayMemos[key];
+      document.getElementById('day-memo-input').value = existing ? (existing.memo || '') : '';
+      document.getElementById('modal').classList.add('show');
+    };
+
+    window.saveCompletion = () => {
+      const key = todayKey();
+      state.stamps[key] = selectedMood;
+      state.dayMemos[key] = {
+        mood: selectedMood,
+        memo: document.getElementById('day-memo-input').value.trim()
+      };
+      Object.keys(state.records).forEach(id => {
+        const r = state.records[id];
+        if (r && (r.weight || r.memo)) {
+          state.lastRecords[id] = { weight: r.weight || '', memo: r.memo || '' };
+        }
+        if (r) r.doneSets = [];
+      });
+      save();
+      document.getElementById('modal').classList.remove('show');
+      renderToday();
+      renderCalendar();
+    };
+
+    function renderCalendar() {
+      const now = new Date();
+      const y = now.getFullYear(), m = now.getMonth();
+      document.getElementById('cal-title').textContent = `${y}年${m + 1}月`;
+      const firstDay = new Date(y, m, 1).getDay();
+      const lastDate = new Date(y, m + 1, 0).getDate();
+      const grid = document.getElementById('cal-grid');
+      grid.innerHTML = ['日','月','火','水','木','金','土'].map(d => `<div class="cal-dow">${d}</div>`).join('');
+      for (let i = 0; i < firstDay; i++) grid.innerHTML += '<div></div>';
+      let count = 0;
+      for (let day = 1; day <= lastDate; day++) {
+        const key = `${y}-${String(m + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const st = state.stamps[key];
+        const emoji = st === true ? '💎' : (st || '');
+        if (emoji) count++;
+        grid.innerHTML += `<div class="cal-day ${emoji ? 'stamped' : ''}" onclick="showDayMemo('${key}')">${day}<div class="stamp">${emoji}</div></div>`;
+      }
+      document.getElementById('cal-count').textContent = `${count}回達成`;
+    }
+
+    window.showDayMemo = (key) => {
+      const box = document.getElementById('memo-preview');
+      const info = state.dayMemos[key];
+      const st = state.stamps[key];
+      if (!st && !info) {
+        box.textContent = `${key}：まだ記録はありません`;
+        return;
+      }
+      const mood = (info && info.mood) || (st === true ? '💎' : st);
+      const memo = (info && info.memo) ? info.memo : '（ひとことメモなし）';
+      box.textContent = `${key} ${mood}：${memo}`;
+    };
+
+    window.exportData = () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `maritantan-backup-${todayKey()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+
+    window.importData = (event) => {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const loaded = JSON.parse(reader.result);
+          state = loaded;
+          normalizeState();
+          save();
+          renderAreas();
+          renderToday();
+          renderCalendar();
+          alert('バックアップを復元しました！');
+        } catch (e) {
+          alert('読み込みに失敗しました。正しいJSONファイルを選んでください。');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    };
+
+    let remain = 60, timerId = null;
+    function renderTimer() {
+      const m = String(Math.floor(remain / 60)).padStart(2, '0');
+      const s = String(remain % 60).padStart(2, '0');
+      document.getElementById('timer-display').textContent = `${m}:${s}`;
+    }
+    window.setTimer = (sec) => {
+      clearInterval(timerId); timerId = null; remain = sec;
+      document.getElementById('timer-toggle').textContent = '開始';
+      renderTimer();
+    };
+    window.toggleTimer = () => {
+      const btn = document.getElementById('timer-toggle');
+      if (timerId) {
+        clearInterval(timerId); timerId = null; btn.textContent = '開始'; return;
+      }
+      btn.textContent = '停止';
+      timerId = setInterval(() => {
+        if (remain <= 1) {
+          clearInterval(timerId); timerId = null; remain = 0; btn.textContent = '開始';
+          if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+        } else { remain--; }
+        renderTimer();
+      }, 1000);
+    };
+
+    document.getElementById('build-btn').onclick = buildPlan;
+    renderAreas();
+    renderToday();
+    renderTimer();
   </script>
 </body>
+</html>
 </html>
