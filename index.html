@@ -16,7 +16,6 @@
       --blue: #0284c7;
       --blue-light: #e0f2fe;
       --amber: #d97706;
-      --amber-light: #fef3c7;
       --border: #cbd5e1;
       --grad: linear-gradient(135deg, #0d9488 0%, #0284c7 100%);
       --radius: 18px;
@@ -37,6 +36,16 @@
       border-bottom-left-radius: 26px;
       border-bottom-right-radius: 26px;
       box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    header .header-pet {
+      position: absolute;
+      right: 16px;
+      top: 14px;
+      width: 48px;
+      height: 48px;
+      opacity: 0.95;
     }
     header .badge {
       display: inline-block;
@@ -47,7 +56,7 @@
       font-weight: 700;
       letter-spacing: 0.04em;
     }
-    header h1 { margin: 8px 0 4px; font-size: 22px; }
+    header h1 { margin: 8px 0 4px; font-size: 22px; display: flex; align-items: center; gap: 6px; }
     header p { margin: 0; font-size: 13px; opacity: 0.94; }
 
     .tabs {
@@ -93,11 +102,20 @@
       display: flex;
       align-items: flex-start;
       gap: 12px;
+      position: relative;
     }
     .area-card.selected {
       border-color: var(--emerald);
       background: linear-gradient(180deg, #ffffff 0%, #f0fdfa 100%);
       box-shadow: var(--shadow);
+    }
+    .area-card .tiny-pet {
+      position: absolute;
+      right: 12px;
+      top: 10px;
+      width: 24px;
+      height: 24px;
+      opacity: 0.7;
     }
     .area-check {
       width: 24px; height: 24px; border-radius: 8px;
@@ -108,7 +126,7 @@
     .area-card.selected .area-check {
       background: var(--emerald); border-color: var(--emerald);
     }
-    .area-title { font-weight: 800; font-size: 16px; color: var(--ink); }
+    .area-title { font-weight: 800; font-size: 16px; color: var(--ink); padding-right: 24px; }
     .area-effect { font-size: 12.5px; color: var(--emerald); font-weight: 700; margin-top: 3px; }
     .area-machines { font-size: 12px; color: var(--muted); margin-top: 4px; }
 
@@ -127,55 +145,33 @@
     }
     .primary-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    .easy-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
+    .easy-row { display: flex; gap: 8px; margin-bottom: 12px; }
     .easy-btn {
-      flex: 1;
-      padding: 10px 8px;
-      border-radius: 12px;
-      border: 1.5px solid #fcd34d;
-      background: #fffbeb;
-      color: #92400e;
-      font-size: 12.5px;
-      font-weight: 800;
-      cursor: pointer;
+      flex: 1; padding: 10px 8px; border-radius: 12px;
+      border: 1.5px solid #fcd34d; background: #fffbeb; color: #92400e;
+      font-size: 12.5px; font-weight: 800; cursor: pointer;
     }
-    .easy-btn.active {
-      background: var(--amber);
-      color: #fff;
-      border-color: var(--amber);
-    }
-    .easy-btn.cardio-only {
-      border-color: #7dd3fc;
-      background: #f0f9ff;
-      color: #0369a1;
-    }
+    .easy-btn.active { background: var(--amber); color: #fff; border-color: var(--amber); }
+    .easy-btn.cardio-only { border-color: #7dd3fc; background: #f0f9ff; color: #0369a1; }
 
     .summary-bar {
-      background: var(--blue-light);
-      border: 1px solid #bae6fd;
-      color: #0369a1;
-      padding: 12px 14px;
-      border-radius: 14px;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
+      background: var(--blue-light); border: 1px solid #bae6fd; color: #0369a1;
+      padding: 12px 14px; border-radius: 14px; font-size: 13px; font-weight: 700;
+      margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
     }
 
     .ex-card {
-      background: var(--card);
-      border-radius: var(--radius);
-      padding: 15px;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow);
-      border: 1px solid #e2e8f0;
+      background: var(--card); border-radius: var(--radius); padding: 15px;
+      margin-bottom: 14px; box-shadow: var(--shadow); border: 1px solid #e2e8f0;
+      position: relative;
+    }
+    .ex-card .tiny-pet {
+      position: absolute;
+      right: 90px;
+      top: 14px;
+      width: 24px;
+      height: 24px;
+      opacity: 0.75;
     }
     .ex-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .ex-area {
@@ -188,40 +184,21 @@
 
     .move-btns { display: flex; gap: 4px; flex-shrink: 0; }
     .move-btn {
-      width: 32px; height: 32px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      color: var(--ink);
-      font-weight: 800;
-      font-size: 14px;
-      cursor: pointer;
+      width: 32px; height: 32px; border-radius: 9px;
+      border: 1px solid var(--border); background: #f8fafc;
+      color: var(--ink); font-weight: 800; font-size: 14px; cursor: pointer;
     }
     .move-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 
     .prev-box {
-      background: #f8fafc;
-      border: 1px dashed #94a3b8;
-      border-radius: 10px;
-      padding: 7px 10px;
-      margin-bottom: 8px;
-      font-size: 12px;
-      color: var(--muted);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
+      background: #f8fafc; border: 1px dashed #94a3b8; border-radius: 10px;
+      padding: 7px 10px; margin-bottom: 8px; font-size: 12px; color: var(--muted);
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
     }
     .copy-prev-btn {
-      border: none;
-      background: var(--emerald);
-      color: #fff;
-      font-size: 11.5px;
-      font-weight: 800;
-      padding: 5px 9px;
-      border-radius: 8px;
-      cursor: pointer;
-      white-space: nowrap;
+      border: none; background: var(--emerald); color: #fff;
+      font-size: 11.5px; font-weight: 800; padding: 5px 9px; border-radius: 8px;
+      cursor: pointer; white-space: nowrap;
     }
 
     .subtabs { display: flex; gap: 6px; margin: 12px 0 10px; }
@@ -230,24 +207,16 @@
       border: 1px solid var(--border); background: #f8fafc;
       font-size: 12.5px; font-weight: 700; color: var(--muted); cursor: pointer;
     }
-    .subtab.active {
-      background: var(--blue-light); color: #0369a1; border-color: #7dd3fc;
-    }
+    .subtab.active { background: var(--blue-light); color: #0369a1; border-color: #7dd3fc; }
     .subpanel { display: none; }
     .subpanel.active { display: block; }
 
-    .guide-box {
-      background: #f8fafc; border-radius: 14px; padding: 12px;
-      border: 1px solid #e2e8f0;
-    }
-    .guide-tips { margin: 8px 0 0; padding-left: 18px; font-size: 13px; color: var(--ink); line-height: 1.6; }
-
-    .inputs-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+    .inputs-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+    .inputs-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 6px; }
     label { font-size: 11.5px; font-weight: 700; color: var(--muted); display: block; }
     input[type="text"], textarea {
       width: 100%; padding: 9px 10px; border-radius: 10px;
-      border: 1.5px solid var(--border); font-size: 14px; margin-top: 3px;
-      font-family: inherit;
+      border: 1.5px solid var(--border); font-size: 14px; margin-top: 3px; font-family: inherit;
     }
     .set-checks { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
     .set-chip {
@@ -268,59 +237,28 @@
     .cal-dow { font-size: 11px; font-weight: 800; color: var(--muted); padding: 4px 0; }
     .cal-day {
       background: #fff; border: 1px solid #e2e8f0; border-radius: 12px;
-      padding: 7px 2px; min-height: 54px; font-size: 12px; font-weight: 700;
-      cursor: pointer;
+      padding: 7px 2px; min-height: 54px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
-    .cal-day.stamped {
-      background: var(--emerald-light); border-color: var(--emerald); color: #0f766e;
-    }
+    .cal-day.stamped { background: var(--emerald-light); border-color: var(--emerald); color: #0f766e; }
     .stamp { font-size: 14px; margin-top: 2px; }
     .memo-preview {
-      margin-top: 12px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 13px;
-      color: var(--ink);
+      margin-top: 12px; background: #f8fafc; border: 1px solid #e2e8f0;
+      border-radius: 12px; padding: 10px 12px; font-size: 13px; color: var(--ink);
     }
 
-    .backup-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 10px;
-    }
+    .backup-row { display: flex; gap: 8px; margin-top: 10px; }
     .sec-btn {
-      flex: 1;
-      padding: 11px 8px;
-      border-radius: 12px;
-      border: 1.5px solid var(--border);
-      background: #fff;
-      color: var(--ink);
-      font-size: 12.5px;
-      font-weight: 800;
-      cursor: pointer;
-      text-align: center;
+      flex: 1; padding: 11px 8px; border-radius: 12px;
+      border: 1.5px solid var(--border); background: #fff; color: var(--ink);
+      font-size: 12.5px; font-weight: 800; cursor: pointer; text-align: center;
     }
 
-    .mood-row {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      margin: 12px 0;
-    }
+    .mood-row { display: flex; justify-content: center; gap: 10px; margin: 12px 0; }
     .mood-btn {
-      font-size: 24px;
-      border: 2px solid #e2e8f0;
-      background: #fff;
-      border-radius: 12px;
-      padding: 6px 10px;
-      cursor: pointer;
+      font-size: 24px; border: 2px solid #e2e8f0; background: #fff;
+      border-radius: 12px; padding: 6px 10px; cursor: pointer;
     }
-    .mood-btn.selected {
-      border-color: var(--emerald);
-      background: var(--emerald-light);
-    }
+    .mood-btn.selected { border-color: var(--emerald); background: var(--emerald-light); }
 
     .timer-dock {
       position: fixed; left: 0; right: 0; bottom: 0;
@@ -328,6 +266,8 @@
       padding: 10px 14px 14px; z-index: 30;
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
+    .timer-info-box { display: flex; align-items: center; gap: 8px; }
+    .timer-pet { width: 32px; height: 32px; }
     .timer-time { font-size: 22px; font-weight: 900; font-variant-numeric: tabular-nums; color: #5eead4; }
     .timer-btns { display: flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
     .timer-btn {
@@ -346,11 +286,35 @@
       background: #fff; border-radius: 24px; padding: 22px 18px;
       max-width: 390px; width: 100%; text-align: center;
       box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+      position: relative;
+    }
+    .modal-card .celeb-pet {
+      width: 72px; height: 72px; margin: 0 auto 6px; display: block;
     }
   </style>
 </head>
 <body>
   <header>
+    <div class="header-pet">
+      <!-- ダンベルを持った柴犬 -->
+      <svg viewBox="0 0 48 48" width="100%" height="100%">
+        <circle cx="24" cy="26" r="16" fill="#fcd34d"/>
+        <path d="M12 15 C10 10, 16 8, 17 14 Z" fill="#d97706"/>
+        <path d="M36 15 C38 10, 32 8, 31 14 Z" fill="#d97706"/>
+        <circle cx="24" cy="26" r="13" fill="#fbbf24"/>
+        <path d="M17 25 C17 33, 31 33, 31 25 Z" fill="#fff"/>
+        <circle cx="20" cy="22" r="1.5" fill="#1e293b"/>
+        <circle cx="28" cy="22" r="1.5" fill="#1e293b"/>
+        <ellipse cx="24" cy="24" rx="2.5" ry="1.5" fill="#1e293b"/>
+        <path d="M22 26 Q24 28 26 26" stroke="#1e293b" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <ellipse cx="15" cy="25" rx="2" ry="1" fill="#fca5a5" opacity="0.6"/>
+        <ellipse cx="33" cy="25" rx="2" ry="1" fill="#fca5a5" opacity="0.6"/>
+        <!-- ダンベル -->
+        <rect x="7" y="32" width="34" height="2" rx="1" fill="#64748b"/>
+        <rect x="5" y="29" width="3" height="8" rx="1" fill="#475569"/>
+        <rect x="40" y="29" width="3" height="8" rx="1" fill="#475569"/>
+      </svg>
+    </div>
     <span class="badge">ORANGE FITNESS 東みよし対応</span>
     <h1>まりたんたんメイク</h1>
     <p>ハリ感・ヒップアップ・引き締めのための部位別ボディメイク</p>
@@ -405,9 +369,29 @@
   </main>
 
   <div class="timer-dock">
-    <div>
-      <div style="font-size:11px;opacity:.8;">休憩タイマー</div>
-      <div class="timer-time" id="timer-display">01:00</div>
+    <div class="timer-info-box">
+      <!-- タイマー応援ねこ -->
+      <div class="timer-pet">
+        <svg viewBox="0 0 32 32" width="100%" height="100%">
+          <circle cx="16" cy="16" r="13" fill="#cbd5e1"/>
+          <polygon points="7,10 11,5 13,11" fill="#94a3b8"/>
+          <polygon points="25,10 21,5 19,11" fill="#94a3b8"/>
+          <circle cx="16" cy="17" r="11" fill="#e2e8f0"/>
+          <circle cx="12" cy="15" r="1.2" fill="#1e293b"/>
+          <circle cx="20" cy="15" r="1.2" fill="#1e293b"/>
+          <ellipse cx="16" cy="17.5" rx="1.5" ry="1" fill="#64748b"/>
+          <path d="M14 19 Q16 20.5 18 19" stroke="#1e293b" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+          <!-- 時計 -->
+          <circle cx="24" cy="24" r="5" fill="#38bdf8"/>
+          <circle cx="24" cy="24" r="4" fill="#fff"/>
+          <line x1="24" y1="24" x2="24" y2="21.5" stroke="#0284c7" stroke-width="1" stroke-linecap="round"/>
+          <line x1="24" y1="24" x2="26" y2="24" stroke="#0284c7" stroke-width="1" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <div style="font-size:11px;opacity:.8;">休憩タイマー</div>
+        <div class="timer-time" id="timer-display">01:00</div>
+      </div>
     </div>
     <div class="timer-btns">
       <button class="timer-btn sec" onclick="setTimer(30)">30秒</button>
@@ -419,7 +403,7 @@
 
   <div class="modal-backdrop" id="modal">
     <div class="modal-card">
-      <div style="font-size:40px;">✨💎✨</div>
+      <div class="celeb-pet" id="celeb-pet-box"></div>
       <h2 style="margin:6px 0 4px;color:#0d9488;">おつかれさま！</h2>
       <p style="margin:0 0 10px;font-size:13px;color:#475569;">
         今日の気分とひとことを残してスタンプを押そう
@@ -436,104 +420,54 @@
   </div>
 
   <script>
+    // プチ動物SVGの定義
+    const PET_SVG = {
+      usagi: `<svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="7" fill="#fed7aa"/><ellipse cx="9" cy="7" rx="2.2" ry="5.5" fill="#fed7aa"/><ellipse cx="15" cy="7" rx="2.2" ry="5.5" fill="#fed7aa"/><ellipse cx="9" cy="7" rx="1.2" ry="4" fill="#fecdd3"/><ellipse cx="15" cy="7" rx="1.2" ry="4" fill="#fecdd3"/><circle cx="9.5" cy="13" r="0.9" fill="#1e293b"/><circle cx="14.5" cy="13" r="0.9" fill="#1e293b"/><ellipse cx="12" cy="14.5" rx="1.2" ry="0.8" fill="#f43f5e"/><ellipse cx="7.5" cy="14" rx="1.2" ry="0.6" fill="#fca5a5"/><ellipse cx="16.5" cy="14" rx="1.2" ry="0.6" fill="#fca5a5"/></svg>`,
+      panda: `<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7" fill="#fff" stroke="#cbd5e1" stroke-width="1"/><circle cx="7" cy="7" r="2.8" fill="#1e293b"/><circle cx="17" cy="7" r="2.8" fill="#1e293b"/><ellipse cx="9" cy="12.5" rx="2" ry="2.5" fill="#1e293b"/><ellipse cx="15" cy="12.5" rx="2" ry="2.5" fill="#1e293b"/><circle cx="9" cy="12" r="0.7" fill="#fff"/><circle cx="15" cy="12" r="0.7" fill="#fff"/><ellipse cx="12" cy="14.5" rx="1.2" ry="0.8" fill="#1e293b"/><path d="M10.5 16 Q12 17 13.5 16" stroke="#1e293b" stroke-width="1" fill="none"/></svg>`,
+      shiba: `<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7.5" fill="#f59e0b"/><polygon points="5,8 9,5 10,10" fill="#d97706"/><polygon points="19,8 15,5 14,10" fill="#d97706"/><ellipse cx="12" cy="14.5" rx="4.5" ry="3.5" fill="#fff"/><circle cx="9" cy="11.5" r="0.9" fill="#1e293b"/><circle cx="15" cy="11.5" r="0.9" fill="#1e293b"/><ellipse cx="12" cy="13.2" rx="1.2" ry="0.8" fill="#1e293b"/><ellipse cx="7.5" cy="13" rx="1" ry="0.5" fill="#fca5a5"/><ellipse cx="16.5" cy="13" rx="1" ry="0.5" fill="#fca5a5"/></svg>`,
+      neko: `<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7" fill="#cbd5e1"/><polygon points="5,8 9,5 9,10" fill="#94a3b8"/><polygon points="19,8 15,5 15,10" fill="#94a3b8"/><circle cx="12" cy="13" r="6" fill="#e2e8f0"/><circle cx="9.5" cy="12" r="0.9" fill="#1e293b"/><circle cx="14.5" cy="12" r="0.9" fill="#1e293b"/><polygon points="12,14 11,13 13,13" fill="#64748b"/><path d="M10.5 15 Q12 16 13.5 15" stroke="#1e293b" stroke-width="0.9" fill="none"/></svg>`,
+      kuma: `<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7" fill="#b45309"/><circle cx="6.5" cy="7.5" r="2.5" fill="#b45309"/><circle cx="17.5" cy="7.5" r="2.5" fill="#b45309"/><circle cx="6.5" cy="7.5" r="1.4" fill="#f59e0b"/><circle cx="17.5" cy="7.5" r="1.4" fill="#f59e0b"/><circle cx="12" cy="13" r="6" fill="#d97706"/><ellipse cx="12" cy="14.5" rx="3" ry="2.2" fill="#fef3c7"/><ellipse cx="12" cy="13.8" rx="1.1" ry="0.8" fill="#1e293b"/><circle cx="9.5" cy="11.5" r="0.9" fill="#1e293b"/><circle cx="14.5" cy="11.5" r="0.9" fill="#1e293b"/></svg>`,
+      penguin: `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="#334155"/><ellipse cx="12" cy="13" rx="5" ry="5.5" fill="#fff"/><circle cx="9.5" cy="10" r="0.8" fill="#1e293b"/><circle cx="14.5" cy="10" r="0.8" fill="#1e293b"/><polygon points="12,11 10,13 14,13" fill="#f59e0b"/><ellipse cx="8" cy="17" rx="1.5" ry="1" fill="#f59e0b"/><ellipse cx="16" cy="17" rx="1.5" ry="1" fill="#f59e0b"/></svg>`,
+      tori: `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="#38bdf8"/><circle cx="10" cy="11" r="0.8" fill="#1e293b"/><polygon points="7,11 5,13 7,14" fill="#f59e0b"/><polygon points="16,11 19,10 17,13" fill="#38bdf8"/><path d="M11 15 Q12 16.5 13 15" stroke="#1e293b" stroke-width="1" fill="none"/><ellipse cx="10" cy="13" rx="1" ry="0.5" fill="#fca5a5"/></svg>`
+    };
+
+    const CELEB_PETS = [
+      `<svg viewBox="0 0 72 72"><circle cx="36" cy="38" r="26" fill="#fcd34d"/><path d="M16 20 C12 12, 22 8, 24 18 Z" fill="#d97706"/><path d="M56 20 C60 12, 50 8, 48 18 Z" fill="#d97706"/><circle cx="36" cy="38" r="21" fill="#fbbf24"/><path d="M24 37 C24 48, 48 48, 48 37 Z" fill="#fff"/><circle cx="28" cy="31" r="2.5" fill="#1e293b"/><circle cx="44" cy="31" r="2.5" fill="#1e293b"/><ellipse cx="36" cy="34" rx="3.5" ry="2.2" fill="#1e293b"/><path d="M32 38 Q36 41 40 38" stroke="#1e293b" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="23" cy="36" rx="3.5" ry="1.8" fill="#fca5a5" opacity="0.7"/><ellipse cx="49" cy="36" rx="3.5" ry="1.8" fill="#fca5a5" opacity="0.7"/><polygon points="36,6 40,11 32,11" fill="#f59e0b"/><polygon points="36,4 42,1 46,6" fill="#fbbf24"/><text x="14" y="65" font-size="10" font-weight="800" fill="#d97706">✨NICE WORK!✨</text></svg>`,
+      `<svg viewBox="0 0 72 72"><circle cx="36" cy="38" r="26" fill="#fed7aa"/><ellipse cx="26" cy="16" rx="6" ry="14" fill="#fed7aa"/><ellipse cx="46" cy="16" rx="6" ry="14" fill="#fed7aa"/><ellipse cx="26" cy="16" rx="3" ry="10" fill="#fecdd3"/><ellipse cx="46" cy="16" rx="3" ry="10" fill="#fecdd3"/><circle cx="28" cy="35" r="2.2" fill="#1e293b"/><circle cx="44" cy="35" r="2.2" fill="#1e293b"/><ellipse cx="36" cy="39" rx="2.5" ry="1.8" fill="#f43f5e"/><ellipse cx="23" cy="38" rx="3" ry="1.5" fill="#fca5a5"/><ellipse cx="49" cy="38" rx="3" ry="1.5" fill="#fca5a5"/><text x="18" y="66" font-size="10" font-weight="800" fill="#ea580c">✨おつかれさま！✨</text></svg>`,
+      `<svg viewBox="0 0 72 72"><circle cx="36" cy="38" r="26" fill="#e2e8f0"/><polygon points="14,22 23,14 23,24" fill="#94a3b8"/><polygon points="58,22 49,14 49,24" fill="#94a3b8"/><circle cx="36" cy="38" r="22" fill="#f1f5f9"/><circle cx="27" cy="34" r="2.2" fill="#1e293b"/><circle cx="45" cy="34" r="2.2" fill="#1e293b"/><polygon points="36" cy="38" points="36,39 33,36 39,36" fill="#64748b"/><path d="M31 41 Q36 43.5 41 41" stroke="#1e293b" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="23" cy="38" rx="3" ry="1.5" fill="#fca5a5"/><ellipse cx="49" cy="38" rx="3" ry="1.5" fill="#fca5a5"/><text x="16" y="66" font-size="10" font-weight="800" fill="#0d9488">✨天才！えらい！✨</text></svg>`
+    ];
+
     const AREAS = [
-      { id: 'glute', title: 'お尻（ヒップ・ハリ）', effect: 'ヒップアップ・後ろ姿にハリ・骨盤安定', machinesText: 'アブダクター', minutes: 10 },
-      { id: 'legs', title: '脚（美脚・引き締め）', effect: 'むくみ改善・もも裏＆前もものライン整え', machinesText: 'レッグプレス / アダクター / レッグカール / レッグエクステンション', minutes: 20 },
-      { id: 'back', title: '背中・姿勢', effect: '猫背改善・デコルテ美人・後ろ姿スッキリ', machinesText: 'ラットプルダウン / シーテッドロウ / トランクエクステンション', minutes: 18 },
-      { id: 'abs', title: 'お腹（くびれ）', effect: 'ぽっこりお腹ケア・体幹＆姿勢サポート', machinesText: 'アブドミナル / レッグレイズ', minutes: 12 },
-      { id: 'shoulder', title: '肩（スッキリ見え）', effect: '肩まわりのもたつき軽減・服がキレイに見える', machinesText: 'ショルダープレス', minutes: 8 },
-      { id: 'cardio_walk', title: '有酸素：傾斜ウォーキング', effect: '脂肪燃焼・ヒップ＆もも裏のハリ・むくみケア', machinesText: 'トレッドミル（傾斜歩き）', minutes: 20 },
-      { id: 'cardio_run', title: '有酸素：傾斜ランニング', effect: '心肺持久力アップ・短時間での脂肪燃焼・引き締め', machinesText: 'トレッドミル（傾斜走り）', minutes: 15 }
+      { id: 'glute', title: 'お尻（ヒップ・ハリ）', effect: 'ヒップアップ・後ろ姿にハリ・骨盤安定', machinesText: 'アブダクター', minutes: 10, pet: 'usagi' },
+      { id: 'legs', title: '脚（美脚・引き締め）', effect: 'むくみ改善・太もも＆内ももののライン整え', machinesText: 'レッグプレス / アダクター / レッグカール', minutes: 18, pet: 'shiba' },
+      { id: 'back', title: '背中・姿勢', effect: '猫背改善・後ろ姿スッキリ', machinesText: 'プルダウン / シーテッドロウ', minutes: 14, pet: 'panda' },
+      { id: 'chest', title: '胸・デコルテ', effect: 'バストラインのハリ・デコルテまわりスッキリ', machinesText: 'チェストプレス', minutes: 10, pet: 'kuma' },
+      { id: 'abs', title: 'お腹（くびれ）', effect: 'ぽっこりお腹ケア・体幹＆姿勢サポート', machinesText: 'アブドミナル', minutes: 8, pet: 'neko' },
+      { id: 'cardio_walk', title: '有酸素：傾斜ウォーキング', effect: '脂肪燃焼・ヒップ＆もも裏のハリ・むくみケア', machinesText: 'トレッドミル（傾斜歩き）', minutes: 20, pet: 'tori' },
+      { id: 'cardio_run', title: '有酸素：傾斜ランニング', effect: '心肺持久力アップ・短時間での脂肪燃焼・引き締め', machinesText: 'トレッドミル（傾斜走り）', minutes: 15, pet: 'penguin' }
     ];
 
     const EXERCISES = [
-      {
-        id: 'abductor', area: 'glute', areaLabel: 'お尻',
-        name: 'アブダクター', defaultReps: '15〜20回', baseSets: 3, minEst: 10,
-        tips: ['背もたれに軽く寄りかかり、つま先は正面〜やや外向き。', '反動をつけず、お尻の外側がキュッと縮む位置で1秒キープ。', '戻すときは脚を閉じきらず、負荷を逃がさないのがコツ。'],
-        svg: `<svg viewBox="0 0 260 110" width="100%" height="110"><rect x="20" y="20" width="220" height="72" rx="14" fill="#e0f2fe"/><rect x="72" y="34" width="16" height="48" rx="6" fill="#0f172a"/><rect x="72" y="72" width="54" height="12" rx="6" fill="#0f172a"/><circle cx="96" cy="40" r="10" fill="#0f172a"/><path d="M96 50 L96 76" stroke="#0f172a" stroke-width="9" stroke-linecap="round"/><path d="M100 76 L156 54" stroke="#0d9488" stroke-width="9" stroke-linecap="round"/><path d="M100 76 L150 90" stroke="#0284c7" stroke-width="8" stroke-linecap="round"/><path d="M158 50 L184 42" stroke="#0d9488" stroke-width="3.5" stroke-linecap="round"/><polygon points="188,40 179,39 182,48" fill="#0d9488"/><text x="194" y="64" font-size="11" font-weight="700" fill="#0f766e">開く！</text></svg>`
-      },
-      {
-        id: 'leg_press', area: 'legs', areaLabel: '脚',
-        name: 'レッグプレス', defaultReps: '12〜15回', baseSets: 3, minEst: 12,
-        tips: ['お尻と腰がシートから浮かない位置に座る。', '足は肩幅くらいでプレート中央〜やや高めに置くとお尻＆もも裏に効きやすい。', '膝を伸ばしきらず、ロック手前で止める。'],
-        svg: `<svg viewBox="0 0 260 110" width="100%" height="110"><rect x="20" y="20" width="220" height="72" rx="14" fill="#f0fdfa"/><line x1="65" y1="84" x2="120" y2="56" stroke="#334155" stroke-width="8" stroke-linecap="round"/><line x1="175" y1="30" x2="152" y2="86" stroke="#0f172a" stroke-width="8" stroke-linecap="round"/><circle cx="84" cy="54" r="9" fill="#0f172a"/><path d="M88 62 L116 74 L158 58" stroke="#0d9488" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M134 45 L154 36" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round"/><polygon points="158,34 149,34 152,42" fill="#0284c7"/><text x="184" y="60" font-size="11" font-weight="700" fill="#0369a1">押す</text></svg>`
-      },
-      {
-        id: 'adductor', area: 'legs', areaLabel: '脚',
-        name: 'アダクター', defaultReps: '15〜20回', baseSets: 2, minEst: 8,
-        tips: ['内ももの引き締め・脚のライン整えに◎。', 'パッドをゆっくり閉じ、内側が張るところで1秒キープ。'],
-        svg: `<svg viewBox="0 0 260 110" width="100%" height="110"><rect x="20" y="20" width="220" height="72" rx="14" fill="#e0f2fe"/><circle cx="96" cy="40" r="10" fill="#0f172a"/><path d="M96 50 L96 76" stroke="#0f172a" stroke-width="9" stroke-linecap="round"/><path d="M100 76 L156 72" stroke="#0d9488" stroke-width="9" stroke-linecap="round"/><path d="M174 52 L156 66" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round"/><polygon points="152,69 161,68 156,60" fill="#0284c7"/><text x="166" y="46" font-size="11" font-weight="700" fill="#0369a1">閉じる</text></svg>`
-      },
-      {
-        id: 'leg_curl', area: 'legs', areaLabel: '脚',
-        name: 'レッグカール', defaultReps: '12〜15回', baseSets: 2, minEst: 8,
-        tips: ['うつぶせで膝の軸とマシンの回転軸を合わせる。', 'もも裏を折り畳むイメージで上げ、下ろすときは3秒かける。'],
-        svg: `<svg viewBox="0 0 260 110" width="100%" height="110"><rect x="20" y="20" width="220" height="72" rx="14" fill="#f0fdfa"/><rect x="52" y="54" width="102" height="12" rx="6" fill="#334155"/><circle cx="66" cy="45" r="9" fill="#0f172a"/><path d="M154 60 L132 32" stroke="#0d9488" stroke-width="8" stroke-linecap="round"/><path d="M166 56 L152 38" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round"/><polygon points="149,34 150,43 158,38" fill="#0284c7"/><text x="172" y="46" font-size="11" font-weight="700" fill="#0f766e">曲げる</text></svg>`
-      },
-      {
-        id: 'leg_ext', area: 'legs', areaLabel: '脚',
-        name: 'レッグエクステンション', defaultReps: '15回', baseSets: 2, minEst: 7,
-        tips: ['前もものハリ出し・膝まわりの安定に。', 'つま先を少し上向きにし、上がりきった所で1秒止める。'],
-        svg: `<svg viewBox="0 0 260 110" width="100%" height="110"><rect x="20" y="20" width="220" height="72" rx="14" fill="#e0f2fe"/><circle cx="96" cy="40" r="10" fill="#0f172a"/><path d="M96 50 L96 76 L158 52" stroke="#0d9488" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M148 70 L172 58" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round"/><polygon points="176,56 167,56 171,64" fill="#0284c7"/><text x="180" y="76" font-size="11" font-weight="700" fill="#0369a1">伸ばす</text></svg>`
-      },
-      {
-        id: 'lat_pulldown', area: 'back', areaLabel: '背中',
-        name: 'ラットプルダウン', defaultReps: '12〜15回', baseSets: 3, minEst: 10,
-        tips: ['腕で引くのではなく、肘を脇腹へ引き下ろす意識。', '胸を少し張り、鎖骨〜あご下あたりまで引く。'],
-        svg: `<svg viewBox="0 0 260 110" width="100%" height="110"><rect x="20" y="20" width="220" height="72" rx="14" fill="#f0fdfa"/><circle cx="130" cy="46" r="9" fill="#0f172a"/><line x1="130" y1="55" x2="130" y2="84" stroke="#0f172a" stroke-width="8" stroke-linecap="round"/><path d="M84 62 L130 62 L176 62" stroke="#0d9488" stroke-width="7" stroke-linecap="round"/><path d="M130 34 L130 52" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round"/><polygon points="130,56 125,48 135,48" fill="#0284c7"/><text x="185" y="66" font-size="11" font-weight="700" fill="#0f766e">引く</text></svg>`
-      },
-      {
-        id: 'seated_row', area: 'back', areaLabel: '背中',
-        name: 'シーテッドロウ', defaultReps: '12〜15回', baseSets: 2, minEst: 8,
-        tips: ['肩甲骨を寄せるイメージでグリップをみぞおちへ。', '戻すときは背中が丸まりきらない範囲でコントロール。'],
-        svg: `<svg viewBox="0 0 260 110" width="100%" height="110"><rect x="20" y="20" width="220" height="72" rx="14" fill="#e0f2fe"/><circle cx="96" cy="42" r="9" fill="#0f172a"/><line x1="96" y1="51" x2="96" y2="78" stroke="#0f172a" stroke-width="8" stroke-linecap="round"/><line x1="96" y1="78" x2="152" y2="78" stroke="#0f172a" stroke-width="8" stroke-linecap="round"/><line x1="104" y1="60" x2="156" y2="60" stroke="#0d9488" stroke-width="6" stroke-linecap="round"/><path d="M168 60 L144 60" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round"/><polygon points="140,60 148,55 148,65" fill="#0284c7"/></svg>`
-      },
-      {
-        id: 'trunk_ext', area: 'back', areaLabel: '背中',
-        name: 'トランクエクステンション', defaultReps: '15回', baseSets: 2, minEst: 7,
-        tips: ['腰を反らしすぎず、背中の下部が軽く張るところまで。', '反動を使わず、ゆっくり上体を起こす。'],
-        svg: `<svg viewBox="0 0 260 110" width="100%" height="110"><rect x="20" y="20" width="220" height="72" rx="14" fill="#f0fdfa"/><rect x="115" y="45" width="16" height="40" rx="6" fill="#334155"/><path d="M122 72 L96 44" stroke="#0d9488" stroke-width="8" stroke-linecap="round"/><circle cx="92" cy="39" r="8" fill="#0f172a"/><path d="M78 54 L94 34" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round"/></svg>`
-      },
-      {
-        id: 'abdominal', area: 'abs', areaLabel: 'お腹',
-        name: 'アブドミナル', defaultReps: '15〜20回', baseSets: 3, minEst: 8,
-        tips: ['みぞおちを丸め込むように前へ倒す。', '首や腕で引っ張らず、お腹の力で戻す。'],
-        svg: `<svg viewBox="0 0 260 110" width="100%" height="110"><rect x="20" y="20" width="220" height="72" rx="14" fill="#e0f2fe"/><circle cx="122" cy="48" r="9" fill="#0f172a"/><path d="M122 57 Q132 72 118 82" stroke="#0d9488" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M104 52 L116 62" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round"/><polygon points="120,65 116,57 111,64" fill="#0284c7"/></svg>`
-      },
-      {
-        id: 'leg_raise', area: 'abs', areaLabel: 'お腹',
-        name: 'レッグレイズ', defaultReps: '10〜15回', baseSets: 2, minEst: 7,
-        tips: ['肘と背もたれで体を安定させ、膝を軽く曲げて持ち上げる。', '下ろすときに腰が反らない範囲でストップ。'],
-        svg: `<svg viewBox="0 0 260 110" width="100%" height="110"><rect x="20" y="20" width="220" height="72" rx="14" fill="#f0fdfa"/><circle cx="105" cy="42" r="9" fill="#0f172a"/><path d="M105 51 L105 78 L154 58" stroke="#0d9488" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M148 80 L166 66" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round"/></svg>`
-      },
-      {
-        id: 'shoulder_press', area: 'shoulder', areaLabel: '肩',
-        name: 'ショルダープレス', defaultReps: '12〜15回', baseSets: 2, minEst: 8,
-        tips: ['軽めの重量から始めて、肩のラインをきれいに整える。', '耳の横に腕がくる位置まで真上へ押し上げる。'],
-        svg: `<svg viewBox="0 0 260 110" width="100%" height="110"><rect x="20" y="20" width="220" height="72" rx="14" fill="#e0f2fe"/><circle cx="130" cy="60" r="9" fill="#0f172a"/><line x1="130" y1="69" x2="130" y2="88" stroke="#0f172a" stroke-width="8" stroke-linecap="round"/><path d="M106 60 L106 32 M154 60 L154 32" stroke="#0d9488" stroke-width="7" stroke-linecap="round"/><text x="175" y="54" font-size="11" font-weight="700" fill="#0369a1">上げる</text></svg>`
-      },
-      {
-        id: 'treadmill_walk', area: 'cardio_walk', areaLabel: '有酸素・歩',
-        name: 'トレッドミル（傾斜ウォーキング）', defaultReps: '20〜30分', baseSets: 1, minEst: 20,
-        tips: ['走るより膝への負担が少なく、ヒップ＆もも裏に効きやすい。', '速度は4.0〜5.5km/h目安、傾斜は3〜7%から無理なく。'],
-        svg: `<svg viewBox="0 0 260 110" width="100%" height="110"><rect x="20" y="20" width="220" height="72" rx="14" fill="#f0fdfa"/><line x1="48" y1="84" x2="206" y2="66" stroke="#0f172a" stroke-width="7" stroke-linecap="round"/><circle cx="128" cy="40" r="8" fill="#0f172a"/><path d="M128 48 L122 68 L104 78 M122 68 L142 74" stroke="#0d9488" stroke-width="7" fill="none" stroke-linecap="round"/><text x="162" y="45" font-size="11" font-weight="700" fill="#0f766e">傾斜ウォーク</text></svg>`
-      },
-      {
-        id: 'treadmill_run', area: 'cardio_run', areaLabel: '有酸素・走',
-        name: 'トレッドミル（傾斜ランニング）', defaultReps: '10〜20分', baseSets: 1, minEst: 15,
-        tips: ['まずは2〜3分のウォーキングで温まってからペースを上げる。', '傾斜は1〜4%程度で前傾しすぎず、リズム重視で走る。'],
-        svg: `<svg viewBox="0 0 260 110" width="100%" height="110"><rect x="20" y="20" width="220" height="72" rx="14" fill="#e0f2fe"/><line x1="48" y1="84" x2="206" y2="66" stroke="#0f172a" stroke-width="7" stroke-linecap="round"/><circle cx="132" cy="36" r="8" fill="#0f172a"/><path d="M132 44 L120 64 L96 70 M120 64 L148 56" stroke="#0284c7" stroke-width="7" fill="none" stroke-linecap="round"/><text x="164" y="44" font-size="11" font-weight="700" fill="#0369a1">傾斜ラン</text></svg>`
-      }
+      { id: 'abductor', area: 'glute', areaLabel: 'お尻', name: 'アブダクター', baseSets: 3, minEst: 10, type: 'strength', pet: 'usagi' },
+      { id: 'leg_press', area: 'legs', areaLabel: '脚', name: 'レッグプレス', baseSets: 3, minEst: 10, type: 'strength', pet: 'shiba' },
+      { id: 'adductor', area: 'legs', areaLabel: '脚', name: 'アダクター', baseSets: 2, minEst: 8, type: 'strength', pet: 'neko' },
+      { id: 'leg_curl', area: 'legs', areaLabel: '脚', name: 'レッグカール', baseSets: 2, minEst: 8, type: 'strength', pet: 'panda' },
+      { id: 'pulldown', area: 'back', areaLabel: '背中', name: 'プルダウン', baseSets: 3, minEst: 10, type: 'strength', pet: 'tori' },
+      { id: 'seated_row', area: 'back', areaLabel: '背中', name: 'シーテッドロウ', baseSets: 2, minEst: 8, type: 'strength', pet: 'shiba' },
+      { id: 'chest_press', area: 'chest', areaLabel: '胸', name: 'チェストプレス', baseSets: 3, minEst: 10, type: 'strength', pet: 'kuma' },
+      { id: 'abdominal', area: 'abs', areaLabel: 'お腹', name: 'アブドミナル', baseSets: 3, minEst: 8, type: 'strength', pet: 'neko' },
+      { id: 'treadmill_walk', area: 'cardio_walk', areaLabel: '有酸素・歩', name: 'トレッドミル（傾斜ウォーキング）', baseSets: 1, minEst: 20, type: 'cardio', pet: 'tori' },
+      { id: 'treadmill_run', area: 'cardio_run', areaLabel: '有酸素・走', name: 'トレッドミル（傾斜ランニング）', baseSets: 1, minEst: 15, type: 'cardio', pet: 'penguin' }
     ];
 
-    const STORE_KEY = 'maritantan_orange_v3';
+    const STORE_KEY = 'maritantan_orange_v5';
     let state = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
     function normalizeState() {
       state.selectedAreas = state.selectedAreas || ['glute', 'legs'];
       state.plan = state.plan || [];
       state.records = state.records || {};
       state.lastRecords = state.lastRecords || {};
+      state.howToNotes = state.howToNotes || {};
       state.stamps = state.stamps || {};
       state.dayMemos = state.dayMemos || {};
       state.easyMode = !!state.easyMode;
@@ -565,7 +499,8 @@
             <div class="area-title">${a.title}</div>
             <div class="area-effect">効能：${a.effect}</div>
             <div class="area-machines">マシン：${a.machinesText}（目安約${a.minutes}分）</div>
-          </div>`;
+          </div>
+          <div class="tiny-pet">${PET_SVG[a.pet]}</div>`;
         card.onclick = () => {
           if (state.selectedAreas.includes(a.id)) {
             state.selectedAreas = state.selectedAreas.filter(x => x !== a.id);
@@ -620,6 +555,10 @@
       renderToday();
     };
 
+    function escapeAttr(val) {
+      return String(val || '').replace(/"/g, '&quot;');
+    }
+
     function renderToday() {
       const easyBtn = document.getElementById('easy-toggle');
       easyBtn.classList.toggle('active', state.easyMode);
@@ -640,17 +579,65 @@
       list.innerHTML = '';
 
       state.plan.forEach((ex, idx) => {
-        const rec = state.records[ex.id] || { weight: '', memo: '', doneSets: [] };
+        const rec = state.records[ex.id] || { doneSets: [] };
         const prev = state.lastRecords[ex.id];
-        const prevHtml = prev && (prev.weight || prev.memo) ? `
-          <div class="prev-box">
-            <span>前回：${prev.weight || '-'} / ${prev.memo || '-'}</span>
-            <button class="copy-prev-btn" onclick="copyPrev('${ex.id}')">前回をコピー</button>
-          </div>` : '';
+        const note = state.howToNotes[ex.id] || '';
+        const isCardio = ex.type === 'cardio';
+
+        let prevHtml = '';
+        if (isCardio && prev && (prev.minutes || prev.distance || prev.inclineSpeed)) {
+          prevHtml = `
+            <div class="prev-box">
+              <span>前回：${prev.minutes || '-'}分 / ${prev.distance || '-'}km / ${prev.inclineSpeed || '-'}</span>
+              <button class="copy-prev-btn" onclick="copyPrev('${ex.id}')">前回をコピー</button>
+            </div>`;
+        } else if (!isCardio && prev && (prev.weight || prev.reps || prev.memo)) {
+          prevHtml = `
+            <div class="prev-box">
+              <span>前回：${prev.weight || '-'} / ${prev.reps || '-'}回 / ${prev.memo || '-'}</span>
+              <button class="copy-prev-btn" onclick="copyPrev('${ex.id}')">前回をコピー</button>
+            </div>`;
+        }
+
+        const specText = isCardio
+          ? `${rec.minutes ? rec.minutes + '分' : '時間未入力'} ${rec.distance ? '/ ' + rec.distance + 'km' : ''}`
+          : `${rec.reps ? rec.reps + '回' : '回数入力'} × ${ex.sets}セット`;
+
+        const inputsHtml = isCardio
+          ? `
+            <div class="inputs-row-3">
+              <div>
+                <label>分</label>
+                <input type="text" value="${escapeAttr(rec.minutes)}" placeholder="例：20" onchange="updateRec('${ex.id}','minutes',this.value,true)" />
+              </div>
+              <div>
+                <label>距離（km）</label>
+                <input type="text" value="${escapeAttr(rec.distance)}" placeholder="例：1.8" onchange="updateRec('${ex.id}','distance',this.value,true)" />
+              </div>
+              <div>
+                <label>傾斜・速度</label>
+                <input type="text" value="${escapeAttr(rec.inclineSpeed)}" placeholder="例：4 / 5.0" onchange="updateRec('${ex.id}','inclineSpeed',this.value,true)" />
+              </div>
+            </div>`
+          : `
+            <div class="inputs-row-3">
+              <div>
+                <label>重量（kg）</label>
+                <input type="text" value="${escapeAttr(rec.weight)}" placeholder="例：20kg" onchange="updateRec('${ex.id}','weight',this.value,true)" />
+              </div>
+              <div>
+                <label>回数</label>
+                <input type="text" value="${escapeAttr(rec.reps)}" placeholder="例：15" onchange="updateRec('${ex.id}','reps',this.value,true)" />
+              </div>
+              <div>
+                <label>シート・ピン位置</label>
+                <input type="text" value="${escapeAttr(rec.memo)}" placeholder="例：イス3・2番" onchange="updateRec('${ex.id}','memo',this.value,true)" />
+              </div>
+            </div>`;
 
         const chips = Array.from({ length: ex.sets }, (_, i) => {
           const done = (rec.doneSets || []).includes(i);
-          return `<button class="set-chip ${done ? 'done' : ''}" onclick="toggleSet('${ex.id}', ${i})">${i + 1}セット目 ${done ? '✓' : ''}</button>`;
+          return `<button class="set-chip ${done ? 'done' : ''}" onclick="toggleSet('${ex.id}', ${i})">${isCardio ? '完了' : (i + 1) + 'セット目'} ${done ? '✓' : ''}</button>`;
         }).join('');
 
         const card = document.createElement('div');
@@ -660,8 +647,9 @@
             <div>
               <span class="ex-area">${ex.areaLabel}</span>
               <div class="ex-name">${idx + 1}. ${ex.name}</div>
-              <div class="ex-spec">${ex.defaultReps} × ${ex.sets}セット</div>
+              <div class="ex-spec">${specText}</div>
             </div>
+            <div class="tiny-pet">${PET_SVG[ex.pet]}</div>
             <div class="move-btns">
               <button class="move-btn" ${idx === 0 ? 'disabled' : ''} onclick="moveEx(${idx}, -1)" title="上へ">↑</button>
               <button class="move-btn" ${idx === state.plan.length - 1 ? 'disabled' : ''} onclick="moveEx(${idx}, 1)" title="下へ">↓</button>
@@ -669,27 +657,16 @@
           </div>
           <div class="subtabs">
             <button class="subtab active" onclick="switchSub(this, 'rec-${ex.id}')">記録・メモ</button>
-            <button class="subtab" onclick="switchSub(this, 'guide-${ex.id}')">やり方（絵）</button>
+            <button class="subtab" onclick="switchSub(this, 'guide-${ex.id}')">やり方メモ</button>
           </div>
           <div id="rec-${ex.id}" class="subpanel active">
             ${prevHtml}
-            <div class="inputs-row">
-              <div>
-                <label>重量 / 速度・傾斜メモ</label>
-                <input type="text" value="${rec.weight || ''}" placeholder="例：20kg / 傾斜4・速度5" onchange="updateRec('${ex.id}','weight',this.value)" />
-              </div>
-              <div>
-                <label>シート・ピン位置</label>
-                <input type="text" value="${rec.memo || ''}" placeholder="例：イス3・上から2番" onchange="updateRec('${ex.id}','memo',this.value)" />
-              </div>
-            </div>
+            ${inputsHtml}
             <div class="set-checks">${chips}</div>
           </div>
           <div id="guide-${ex.id}" class="subpanel">
-            <div class="guide-box">
-              ${ex.svg}
-              <ul class="guide-tips">${ex.tips.map(t => `<li>${t}</li>`).join('')}</ul>
-            </div>
+            <label>自分のやり方・コツ・意識すること</label>
+            <textarea rows="4" placeholder="ここにやり方や注意点を自由に入力できます（自動保存）" onchange="updateHowTo('${ex.id}', this.value)">${note}</textarea>
           </div>`;
         list.appendChild(card);
       });
@@ -698,9 +675,7 @@
     window.copyPrev = (id) => {
       const prev = state.lastRecords[id];
       if (!prev) return;
-      state.records[id] = state.records[id] || { weight: '', memo: '', doneSets: [] };
-      state.records[id].weight = prev.weight || '';
-      state.records[id].memo = prev.memo || '';
+      state.records[id] = { ...(state.records[id] || { doneSets: [] }), ...prev };
       save();
       renderToday();
     };
@@ -713,18 +688,22 @@
       document.getElementById(id).classList.add('active');
     };
 
-    window.updateRec = (id, key, val) => {
-      state.records[id] = state.records[id] || { weight: '', memo: '', doneSets: [] };
+    window.updateRec = (id, key, val, refreshSpec) => {
+      state.records[id] = state.records[id] || { doneSets: [] };
       state.records[id][key] = val;
-      state.lastRecords[id] = {
-        weight: state.records[id].weight || '',
-        memo: state.records[id].memo || ''
-      };
+      const { doneSets, ...rest } = state.records[id];
+      state.lastRecords[id] = { ...(state.lastRecords[id] || {}), ...rest };
+      save();
+      if (refreshSpec && (key === 'reps' || key === 'minutes' || key === 'distance')) renderToday();
+    };
+
+    window.updateHowTo = (id, val) => {
+      state.howToNotes[id] = val;
       save();
     };
 
     window.toggleSet = (id, setIdx) => {
-      state.records[id] = state.records[id] || { weight: '', memo: '', doneSets: [] };
+      state.records[id] = state.records[id] || { doneSets: [] };
       const arr = state.records[id].doneSets;
       const pos = arr.indexOf(setIdx);
       if (pos >= 0) arr.splice(pos, 1); else arr.push(setIdx);
@@ -751,6 +730,11 @@
       const key = todayKey();
       const existing = state.dayMemos[key];
       document.getElementById('day-memo-input').value = existing ? (existing.memo || '') : '';
+
+      // ランダムなお祝い動物
+      const randIdx = Math.floor(Math.random() * CELEB_PETS.length);
+      document.getElementById('celeb-pet-box').innerHTML = CELEB_PETS[randIdx];
+
       document.getElementById('modal').classList.add('show');
     };
 
@@ -763,10 +747,13 @@
       };
       Object.keys(state.records).forEach(id => {
         const r = state.records[id];
-        if (r && (r.weight || r.memo)) {
-          state.lastRecords[id] = { weight: r.weight || '', memo: r.memo || '' };
+        if (r) {
+          const { doneSets, ...rest } = r;
+          if (Object.values(rest).some(Boolean)) {
+            state.lastRecords[id] = { ...(state.lastRecords[id] || {}), ...rest };
+          }
+          r.doneSets = [];
         }
-        if (r) r.doneSets = [];
       });
       save();
       document.getElementById('modal').classList.remove('show');
@@ -823,8 +810,7 @@
       const reader = new FileReader();
       reader.onload = () => {
         try {
-          const loaded = JSON.parse(reader.result);
-          state = loaded;
+          state = JSON.parse(reader.result);
           normalizeState();
           save();
           renderAreas();
@@ -871,5 +857,4 @@
     renderTimer();
   </script>
 </body>
-</html>
 </html>
