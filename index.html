@@ -211,7 +211,6 @@
     .subpanel { display: none; }
     .subpanel.active { display: block; }
 
-    .inputs-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
     .inputs-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 6px; }
     label { font-size: 11.5px; font-weight: 700; color: var(--muted); display: block; }
     input[type="text"], textarea {
@@ -296,7 +295,6 @@
 <body>
   <header>
     <div class="header-pet">
-      <!-- ダンベルを持った柴犬 -->
       <svg viewBox="0 0 48 48" width="100%" height="100%">
         <circle cx="24" cy="26" r="16" fill="#fcd34d"/>
         <path d="M12 15 C10 10, 16 8, 17 14 Z" fill="#d97706"/>
@@ -309,7 +307,6 @@
         <path d="M22 26 Q24 28 26 26" stroke="#1e293b" stroke-width="1.5" fill="none" stroke-linecap="round"/>
         <ellipse cx="15" cy="25" rx="2" ry="1" fill="#fca5a5" opacity="0.6"/>
         <ellipse cx="33" cy="25" rx="2" ry="1" fill="#fca5a5" opacity="0.6"/>
-        <!-- ダンベル -->
         <rect x="7" y="32" width="34" height="2" rx="1" fill="#64748b"/>
         <rect x="5" y="29" width="3" height="8" rx="1" fill="#475569"/>
         <rect x="40" y="29" width="3" height="8" rx="1" fill="#475569"/>
@@ -370,7 +367,6 @@
 
   <div class="timer-dock">
     <div class="timer-info-box">
-      <!-- タイマー応援ねこ -->
       <div class="timer-pet">
         <svg viewBox="0 0 32 32" width="100%" height="100%">
           <circle cx="16" cy="16" r="13" fill="#cbd5e1"/>
@@ -381,7 +377,6 @@
           <circle cx="20" cy="15" r="1.2" fill="#1e293b"/>
           <ellipse cx="16" cy="17.5" rx="1.5" ry="1" fill="#64748b"/>
           <path d="M14 19 Q16 20.5 18 19" stroke="#1e293b" stroke-width="1.2" fill="none" stroke-linecap="round"/>
-          <!-- 時計 -->
           <circle cx="24" cy="24" r="5" fill="#38bdf8"/>
           <circle cx="24" cy="24" r="4" fill="#fff"/>
           <line x1="24" y1="24" x2="24" y2="21.5" stroke="#0284c7" stroke-width="1" stroke-linecap="round"/>
@@ -420,7 +415,6 @@
   </div>
 
   <script>
-    // プチ動物SVGの定義
     const PET_SVG = {
       usagi: `<svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="7" fill="#fed7aa"/><ellipse cx="9" cy="7" rx="2.2" ry="5.5" fill="#fed7aa"/><ellipse cx="15" cy="7" rx="2.2" ry="5.5" fill="#fed7aa"/><ellipse cx="9" cy="7" rx="1.2" ry="4" fill="#fecdd3"/><ellipse cx="15" cy="7" rx="1.2" ry="4" fill="#fecdd3"/><circle cx="9.5" cy="13" r="0.9" fill="#1e293b"/><circle cx="14.5" cy="13" r="0.9" fill="#1e293b"/><ellipse cx="12" cy="14.5" rx="1.2" ry="0.8" fill="#f43f5e"/><ellipse cx="7.5" cy="14" rx="1.2" ry="0.6" fill="#fca5a5"/><ellipse cx="16.5" cy="14" rx="1.2" ry="0.6" fill="#fca5a5"/></svg>`,
       panda: `<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7" fill="#fff" stroke="#cbd5e1" stroke-width="1"/><circle cx="7" cy="7" r="2.8" fill="#1e293b"/><circle cx="17" cy="7" r="2.8" fill="#1e293b"/><ellipse cx="9" cy="12.5" rx="2" ry="2.5" fill="#1e293b"/><ellipse cx="15" cy="12.5" rx="2" ry="2.5" fill="#1e293b"/><circle cx="9" cy="12" r="0.7" fill="#fff"/><circle cx="15" cy="12" r="0.7" fill="#fff"/><ellipse cx="12" cy="14.5" rx="1.2" ry="0.8" fill="#1e293b"/><path d="M10.5 16 Q12 17 13.5 16" stroke="#1e293b" stroke-width="1" fill="none"/></svg>`,
@@ -434,12 +428,12 @@
     const CELEB_PETS = [
       `<svg viewBox="0 0 72 72"><circle cx="36" cy="38" r="26" fill="#fcd34d"/><path d="M16 20 C12 12, 22 8, 24 18 Z" fill="#d97706"/><path d="M56 20 C60 12, 50 8, 48 18 Z" fill="#d97706"/><circle cx="36" cy="38" r="21" fill="#fbbf24"/><path d="M24 37 C24 48, 48 48, 48 37 Z" fill="#fff"/><circle cx="28" cy="31" r="2.5" fill="#1e293b"/><circle cx="44" cy="31" r="2.5" fill="#1e293b"/><ellipse cx="36" cy="34" rx="3.5" ry="2.2" fill="#1e293b"/><path d="M32 38 Q36 41 40 38" stroke="#1e293b" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="23" cy="36" rx="3.5" ry="1.8" fill="#fca5a5" opacity="0.7"/><ellipse cx="49" cy="36" rx="3.5" ry="1.8" fill="#fca5a5" opacity="0.7"/><polygon points="36,6 40,11 32,11" fill="#f59e0b"/><polygon points="36,4 42,1 46,6" fill="#fbbf24"/><text x="14" y="65" font-size="10" font-weight="800" fill="#d97706">✨NICE WORK!✨</text></svg>`,
       `<svg viewBox="0 0 72 72"><circle cx="36" cy="38" r="26" fill="#fed7aa"/><ellipse cx="26" cy="16" rx="6" ry="14" fill="#fed7aa"/><ellipse cx="46" cy="16" rx="6" ry="14" fill="#fed7aa"/><ellipse cx="26" cy="16" rx="3" ry="10" fill="#fecdd3"/><ellipse cx="46" cy="16" rx="3" ry="10" fill="#fecdd3"/><circle cx="28" cy="35" r="2.2" fill="#1e293b"/><circle cx="44" cy="35" r="2.2" fill="#1e293b"/><ellipse cx="36" cy="39" rx="2.5" ry="1.8" fill="#f43f5e"/><ellipse cx="23" cy="38" rx="3" ry="1.5" fill="#fca5a5"/><ellipse cx="49" cy="38" rx="3" ry="1.5" fill="#fca5a5"/><text x="18" y="66" font-size="10" font-weight="800" fill="#ea580c">✨おつかれさま！✨</text></svg>`,
-      `<svg viewBox="0 0 72 72"><circle cx="36" cy="38" r="26" fill="#e2e8f0"/><polygon points="14,22 23,14 23,24" fill="#94a3b8"/><polygon points="58,22 49,14 49,24" fill="#94a3b8"/><circle cx="36" cy="38" r="22" fill="#f1f5f9"/><circle cx="27" cy="34" r="2.2" fill="#1e293b"/><circle cx="45" cy="34" r="2.2" fill="#1e293b"/><polygon points="36" cy="38" points="36,39 33,36 39,36" fill="#64748b"/><path d="M31 41 Q36 43.5 41 41" stroke="#1e293b" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="23" cy="38" rx="3" ry="1.5" fill="#fca5a5"/><ellipse cx="49" cy="38" rx="3" ry="1.5" fill="#fca5a5"/><text x="16" y="66" font-size="10" font-weight="800" fill="#0d9488">✨天才！えらい！✨</text></svg>`
+      `<svg viewBox="0 0 72 72"><circle cx="36" cy="38" r="26" fill="#e2e8f0"/><polygon points="14,22 23,14 23,24" fill="#94a3b8"/><polygon points="58,22 49,14 49,24" fill="#94a3b8"/><circle cx="36" cy="38" r="22" fill="#f1f5f9"/><circle cx="27" cy="34" r="2.2" fill="#1e293b"/><circle cx="45" cy="34" r="2.2" fill="#1e293b"/><polygon points="36,39 33,36 39,36" fill="#64748b"/><path d="M31 41 Q36 43.5 41 41" stroke="#1e293b" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="23" cy="38" rx="3" ry="1.5" fill="#fca5a5"/><ellipse cx="49" cy="38" rx="3" ry="1.5" fill="#fca5a5"/><text x="16" y="66" font-size="10" font-weight="800" fill="#0d9488">✨天才！えらい！✨</text></svg>`
     ];
 
     const AREAS = [
       { id: 'glute', title: 'お尻（ヒップ・ハリ）', effect: 'ヒップアップ・後ろ姿にハリ・骨盤安定', machinesText: 'アブダクター', minutes: 10, pet: 'usagi' },
-      { id: 'legs', title: '脚（美脚・引き締め）', effect: 'むくみ改善・太もも＆内ももののライン整え', machinesText: 'レッグプレス / アダクター / レッグカール', minutes: 18, pet: 'shiba' },
+      { id: 'legs', title: '脚（美脚・引き締め）', effect: 'むくみ改善・太もも＆内もものライン整え', machinesText: 'レッグプレス / アダクター / レッグカール', minutes: 18, pet: 'shiba' },
       { id: 'back', title: '背中・姿勢', effect: '猫背改善・後ろ姿スッキリ', machinesText: 'プルダウン / シーテッドロウ', minutes: 14, pet: 'panda' },
       { id: 'chest', title: '胸・デコルテ', effect: 'バストラインのハリ・デコルテまわりスッキリ', machinesText: 'チェストプレス', minutes: 10, pet: 'kuma' },
       { id: 'abs', title: 'お腹（くびれ）', effect: 'ぽっこりお腹ケア・体幹＆姿勢サポート', machinesText: 'アブドミナル', minutes: 8, pet: 'neko' },
@@ -460,11 +454,14 @@
       { id: 'treadmill_run', area: 'cardio_run', areaLabel: '有酸素・走', name: 'トレッドミル（傾斜ランニング）', baseSets: 1, minEst: 15, type: 'cardio', pet: 'penguin' }
     ];
 
-    const STORE_KEY = 'maritantan_orange_v5';
+    const EXERCISE_MAP = new Map(EXERCISES.map(e => [e.id, e]));
+    const STORE_KEY = 'maritantan_orange_v7';
     let state = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
     function normalizeState() {
-      state.selectedAreas = state.selectedAreas || ['glute', 'legs'];
-      state.plan = state.plan || [];
+      state.selectedAreas = (state.selectedAreas || ['glute', 'legs']).filter(id => AREAS.some(a => a.id === id));
+      state.plan = (state.plan || [])
+        .filter(item => EXERCISE_MAP.has(item.id))
+        .map(item => ({ ...EXERCISE_MAP.get(item.id), sets: item.sets || EXERCISE_MAP.get(item.id).baseSets }));
       state.records = state.records || {};
       state.lastRecords = state.lastRecords || {};
       state.howToNotes = state.howToNotes || {};
@@ -675,7 +672,14 @@
     window.copyPrev = (id) => {
       const prev = state.lastRecords[id];
       if (!prev) return;
-      state.records[id] = { ...(state.records[id] || { doneSets: [] }), ...prev };
+      const ex = EXERCISE_MAP.get(id);
+      const keys = ex && ex.type === 'cardio'
+        ? ['minutes', 'distance', 'inclineSpeed']
+        : ['weight', 'reps', 'memo'];
+      state.records[id] = state.records[id] || { doneSets: [] };
+      keys.forEach(k => {
+        if (prev[k] !== undefined) state.records[id][k] = prev[k];
+      });
       save();
       renderToday();
     };
@@ -730,11 +734,8 @@
       const key = todayKey();
       const existing = state.dayMemos[key];
       document.getElementById('day-memo-input').value = existing ? (existing.memo || '') : '';
-
-      // ランダムなお祝い動物
       const randIdx = Math.floor(Math.random() * CELEB_PETS.length);
       document.getElementById('celeb-pet-box').innerHTML = CELEB_PETS[randIdx];
-
       document.getElementById('modal').classList.add('show');
     };
 
